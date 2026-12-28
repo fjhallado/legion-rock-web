@@ -21,7 +21,7 @@ jobs:
       - run: node worker/build.mjs && node tests/visitas.mjs
       - name: Comprobar archivos
         run: |
-          for file in index.html firma.webp escuela.css escuela.js anton.ttf bateria.mp3 calentamiento.mp4 muestra.jpg inicio.jpg portada.jpg estudio.jpg tecnica.jpg guitar.jpg OFL.txt
+          for file in index.html postura.jpg traste.jpg pua.jpg firma.webp escuela.css escuela.js anton.ttf bateria.mp3 calentamiento.mp4 muestra.jpg inicio.jpg portada.jpg estudio.jpg tecnica.jpg guitar.jpg OFL.txt
           do
             test -s "dist/$file"
           done

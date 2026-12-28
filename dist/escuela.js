@@ -64,8 +64,42 @@ const chordsHtml=s=>'<div class="chords">'+s.split(' ').map(chord).join('')+'</d
 function visual(s){if(s=='tab')return '<pre>e|-----------------\nB|-----------------\nG|-----------------\nD|-----------------\nA|---------0-1-2-3-\nE|-0-1-2-3---------</pre>'
 if(s.startsWith('@')){let [r,k]=s.slice(1).split(',').map(Number);degrees=false;return neck(r,formulas[k])+'<p>Primera cuerda arriba. La tónica aparece en naranja. Los números inferiores indican trastes.</p>'+link('escalas-'+r+'-'+k,'Explorar esta escala →')}
 return chordsHtml(s)}
+function firstLesson(){
+ const notes=['Mi grave · E2','La · A2','Re · D3','Sol · G3','Si · B3','Mi agudo · E4']
+ return `<div class="first">
+ <p>Antes de aprender un acorde, prueba a tocar una cuerda sin esfuerzo. En unos diez minutos vas a colocar la guitarra, afinar las seis cuerdas y conseguir que una nota suene limpia.</p>
+ <figure><img src="postura.jpg" alt="Guitarrista sentado con los pies apoyados, el mástil ligeramente elevado y los hombros relajados"><figcaption>Fíjate en los tres apoyos de la guitarra, sobre el muslo, contra el torso y bajo el antebrazo.</figcaption></figure>
+ <h3>01 · Encuentra una postura cómoda</h3>
+ <p>Usa una silla sin reposabrazos. Apoya los pies y acerca la guitarra al cuerpo. Si tocas como en la imagen, coloca la curva de la caja sobre el muslo derecho. También puedes probar el izquierdo con un soporte. Si tocas en posición zurda, invierte los lados.</p>
+ <p>Sube un poco el clavijero y deja caer los hombros. Para ver los trastes, mira los puntos del canto del mástil. Evita volcar la guitarra hacia ti o encorvarte para mirar las cuerdas.</p>
+ <article><small>PRUEBA DE EQUILIBRIO</small><p>Con el antebrazo apoyado sobre la caja, afloja la mano del mástil sin alejarla. Si el mástil cae, recoloca el instrumento o usa una correa. De pie, ajusta la correa para conservar una altura cómoda y la muñeca relajada.</p></article>
+ <h3>02 · Coloca las manos</h3>
+ <div class="hands"><figure><img loading="lazy" src="traste.jpg" alt="Yema de un dedo junto a la barra metálica de un traste"><figcaption><b>Mano del mástil</b>Apoya el pulgar detrás del mástil. Pisa con la punta del dedo cerca de la barra que queda hacia el cuerpo de la guitarra, sin taparla. Deja espacio para que vibren las cuerdas vecinas.</figcaption></figure>
+ <figure><img loading="lazy" src="pua.jpg" alt="Púa naranja entre el pulgar y el índice con la punta libre"><figcaption><b>Mano de la púa</b>Sujeta la púa entre el pulgar y el lateral del índice. Deja fuera unos milímetros de punta. Toca una cuerda con un movimiento pequeño. Si usas los dedos, empieza con el pulgar en la sexta.</figcaption></figure></div>
+ <p>Prueba a reducir la presión hasta que la nota empiece a zumbar. Añade solo la fuerza necesaria para recuperar un sonido claro. Si aparece dolor, para y descansa.</p>
+ <h3>03 · Afina de grave a agudo</h3>
+ <p>La sexta es la cuerda más gruesa. La primera es la más fina. Toca cada una <b>al aire</b>, sin pisar ningún traste. Apaga las demás para que el afinador solo capte una nota.</p>
+ <article><small>AFINACIÓN ESTÁNDAR · LA4 = 440 Hz</small><p>Pulsa una fila para escuchar la referencia y compárala con tu guitarra. Estos sonidos son sintetizados. Para medir tu afinación usa un afinador de pinza o una aplicación.</p>
+ <div class="strings">${notes.map((n,j)=>'<button data-string="'+j+'"><span>▶ '+(6-j)+'ª</span><i style="height:'+(3.5-j*.5)+'px"></i><b>'+n+'</b><span>'+ (440*2**((openMidi[j]-69)/12)).toFixed(1).replace('.',',')+' Hz</span></button>').join('')}</div>
+ <p id="heard" aria-live="polite">Empieza por la 6ª cuerda.</p></article>
+ <ol><li>Selecciona el modo cromático y comprueba que la referencia sea 440 Hz. Sigue la cuerda hasta su clavija antes de girarla.</li><li>Pulsa suavemente y espera a que se estabilice la lectura. Comprueba primero la letra. Las dos cuerdas Mi llevan la misma letra, pero suenan a dos octavas de distancia.</li><li>Si la nota está baja, aumenta la tensión poco a poco. Si está alta, afloja un poco por debajo de la nota y vuelve a subir hasta centrarla. Vuelve a pulsar tras cada ajuste.</li><li>Repite con las otras cinco y vuelve a comprobar la sexta. Si notas demasiada tensión o dudas de la octava, detente antes de seguir apretando.</li></ol>
+ <h3>04 · Comprueba la afinación de oído</h3><p>Con la sexta ya afinada, compara cada pareja. El número dentro del círculo indica el traste. La otra cuerda se toca al aire. Ambas deberían sonar a la misma altura.</p>
+ <article class="pairs">${[5,5,5,4,5].map((f,j)=>'<div><span>'+(6-j)+'ª cuerda</span><b>'+f+'</b> = <span>'+(5-j)+'ª al aire</span><strong>'+['La','Re','Sol','Si','Mi'][j]+'</strong></div>').join('')}</article>
+ <p>Recuerda la excepción de Sol a Si. Usa el <b>traste 4</b> de la tercera cuerda. Si todas las parejas coinciden pero tu guitarra suena distinta de una grabación, comprueba la sexta con el afinador.</p>
+ <h3>05 · Un minuto para comprobarlo</h3><p>Dedica 20 segundos a tocar las seis cuerdas al aire, otros 20 a comparar Sol en el traste 4 con Si al aire y los últimos 20 a tocar la primera cuerda en el traste 3. Busca un Sol claro sin subir el hombro.</p>
+ <details><summary>¿Por qué se apaga la cuerda de al lado?</summary><p>Prueba a curvar un poco más el dedo y tocar con la yema. Pulsa las dos cuerdas por separado para localizar el contacto.</p></details>
+ </div>`
+}
+function setupStrings(){
+ document.querySelectorAll('[data-string]').forEach(button=>button.onclick=()=>{
+  const j=Number(button.dataset.string)
+  listen([openMidi[j]],.4,step=>button.classList.toggle('ring',step===0))
+  $('heard').textContent=(6-j)+'ª cuerda · '+button.querySelector('b').textContent
+ })
+}
+
 function showLesson(i){let [t,p,x,q,a,s]=lessons[i],g=group(i);localStorage.ultima=i+1
-return link('curso-'+(g+1),'← '+courses[g])+'<main><div><small>CLASE '+num(i)+' / 30</small><h2>'+t+'</h2><p>'+p+'</p><article>'+visual(s)+'</article><h2>Ahora toca tú</h2><p>'+x+'</p><details><summary>'+q+'</summary><p>'+a+'</p></details><section><button id=finish>'+(completed.has(i)?'✓ Completada':'Marcar como hecha')+'</button>'+link(i===29?'inicio':'clase-'+(i+2),i===29?'Volver a la escuela':'Siguiente →','cta')+'</section></div><aside><article><small>EN ESTE CURSO</small>'+Array.from({length:5},(_,j)=>row(g*5+j)).join('')+'</article></aside></main>'}
+return link('curso-'+(g+1),'← '+courses[g])+'<main><div><small>CLASE '+num(i)+' / 30</small><h2>'+t+'</h2>'+(i===0?firstLesson():'<p>'+p+'</p><article>'+visual(s)+'</article><h2>Ahora toca tú</h2><p>'+x+'</p>')+'<details><summary>'+q+'</summary><p>'+a+'</p></details><section><button id=finish>'+(completed.has(i)?'✓ Completada':'Marcar como hecha')+'</button>'+link(i===29?'inicio':'clase-'+(i+2),i===29?'Volver a la escuela':'Siguiente →','cta')+'</section></div><aside><article><small>EN ESTE CURSO</small>'+Array.from({length:5},(_,j)=>row(g*5+j)).join('')+'</article></aside></main>'}
 let target,base
 function sound(){ctx??=new AudioContext();ctx.resume();[0,target].forEach((v,j)=>{let o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+j*.72;o.frequency.value=base*2**(v/12);o.connect(g).connect(ctx.destination);g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.16,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+.6);o.start(t);o.stop(t+.62)})}
 const labItems=[
@@ -179,7 +213,7 @@ document.querySelectorAll('header a').forEach(a=>a.classList.toggle('here',a.has
 if(h==='laboratorios')out.innerHTML='<small>LEGIÓN ROCK</small><h2>Laboratorios</h2><p>Elige una herramienta para tocar, escuchar y comparar.</p>'+labGrid()+'<section>'+link('mastil','Ver el diccionario de acordes →')+'</section>'
 else if(['acordes','escalas','armonia'].includes(h))lab(h,n,k)
 else if(h==='toca'){out.innerHTML=player();setupPlayer()}else if(h==='semana')out.innerHTML=kit();else if(h==='curso'&&courses[i])out.innerHTML=link('inicio','← Cursos')+'<div class="course"><small>'+levels[i]+'</small><h2>'+courses[i]+'</h2>'+lessons.slice(i*5,i*5+5).map((_,j)=>row(i*5+j)).join('')+'</div>'
-else if(h==='clase'&&lessons[i]){out.innerHTML=showLesson(i);$('finish').onclick=()=>{completed.has(i)?completed.delete(i):completed.add(i);localStorage.clases=JSON.stringify([...completed]);route()}}
+else if(h==='clase'&&lessons[i]){out.innerHTML=showLesson(i);if(i===0)setupStrings();$('finish').onclick=()=>{completed.has(i)?completed.delete(i):completed.add(i);localStorage.clases=JSON.stringify([...completed]);route()}}
 else if(h==='mastil'){
 out.innerHTML='<small>LABORATORIO</small><h2>Explorador del mástil</h2><div class="filters"><select aria-label="Tónica" id=root>'+options(names,n||0)+'</select><select id=kind aria-label="Escala">'+options(scales,k||3)+'</select><select aria-label="Primer traste" id=offset>'+options(Array.from({length:11},(_,j)=>'Trastes '+(j+1)+'–'+(j+7)),3)+'</select><button id=toggle></button></div><article id=neckview></article><h2>Diccionario de acordes</h2><p>× silenciada · ○ al aire · 1 índice · 2 medio · 3 anular · 4 meñique. Sexta cuerda a la izquierda.</p><div class="dictionary">'+Object.keys(shapes).sort().map(chord).join('')+'</div>'
 degrees=false;function update(){let r=+$('root').value,f=formulas[$('kind').value];$('toggle').textContent=degrees?'Ver notas':'Ver intervalos';$('neckview').innerHTML=neck(r,f,+$('offset').value+1)+'<p>'+f.map(v=>names[(r+v)%12]+' ('+interval[v]+')').join(' · ')+'</p><p>Primera cuerda arriba. Naranja = tónica. Azul = seis semitonos. Se usa una grafía fija por sonido, por ejemplo La♯ también representa Si♭.</p>'}
