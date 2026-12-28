@@ -3,6 +3,14 @@ const fs=require('fs'),window={},location={hash:'',href:'https://test/'},scrollT
 let els={},localStorage={},document={getElementById:id=>els[id]??={add(){},append(){},querySelectorAll:()=>[]},createElement:()=>({}),querySelectorAll:()=>[]},Option=function(){}
 eval(fs.readFileSync('index.html','utf8').split('<script>')[1].split('</script>')[0]+';'+fs.readFileSync('escuela.js','utf8')+`
 for(let j=0;j<30;j++){location.hash='#clase-'+(j+1);route();if(/undefined|NaN/.test($('school').innerHTML))throw Error(j);if(/youtube/i.test($('school').innerHTML))throw Error(j)}
+workshops.forEach((w,i)=>{
+ if(w.length!==9||showLesson(i).split('data-demo=').length!==3)throw Error('Taller '+i)
+ for(const score of [w[4],w[6]])for(const x of score.split(' ')){
+ if(!['-','~'].includes(x)&&!studyNotes(x).length)throw Error(x)
+ for(const [r,n] of studyNotes(x))if(!Number.isInteger(n)||r<0||r>5||n>22)throw Error(x)
+ }
+})
+if(workshops.length!==30)throw Error('Faltan talleres')
 if(showLesson(0).split("data-string=").length!==7||showLesson(0).split("<img ").length!==4||!showLesson(1).includes("Ahora toca tú"))throw Error("Clase inicial")
 for(let j=0;j<28;j++)render(j)
 for(let r=0;r<12;r++){

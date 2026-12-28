@@ -16,3 +16,20 @@ footer .social,footer .social a{display:flex;align-items:center;gap:10px}footer 
 @media(max-width:530px){.labCard{padding:12px}.labGrid{gap:8px}.labCard h3{font-size:17px}#school .labCard p{font-size:14px}.board{margin:0 -10px}.lab .filters label{width:100%}}
 .first figure{margin:0}.first img{width:100%;height:auto;aspect-ratio:3/2;display:block;border-radius:12px}.first figcaption{font-size:15px;line-height:1.55;color:#ccc5b8;margin:10px 0}.first figcaption b{display:block;color:#ffb443;margin-bottom:5px}.first h3{margin:32px 0 12px;font-size:23px}.hands{display:grid;grid-template-columns:1fr 1fr;gap:16px}.strings button,.pairs div{display:flex;width:100%;align-items:center;gap:10px;padding:12px 6px;border:0;border-bottom:1px solid #444;border-radius:0}.strings button i{flex:1;background:#b9ab96}.strings b{width:125px;text-align:left}.strings span:last-child{min-width:80px;text-align:right;font-size:14px}.strings button:is(:hover,.ring){background:#3e3021;color:#ffbf69}.first li{line-height:1.6;margin:10px 0}.first ol{padding-left:22px}.first li::marker{color:#ffb443}.pairs strong{margin-left:auto;font:700 16px Arial;letter-spacing:0}.pairs b{padding:5px 10px;border-radius:50%;background:#ffb443;color:#171717}.pairs div:nth-child(4){color:#ffb443}
 @media(max-width:580px){.hands{grid-template-columns:1fr}.strings button,.pairs div{font-size:14px;gap:5px}.strings b{width:100px}.strings span:last-child{min-width:62px;font-size:12px}.first article{padding:10px}}
+.practice{margin:36px 0 24px;display:flow-root;min-width:0}
+.practice img{width:42%;float:right;margin:5px 0 14px 22px;border-radius:12px}
+.practice article{clear:both;margin:22px 0;padding:clamp(12px,3vw,26px)}
+.practice input[type=range]{display:block;width:100%;margin:12px 0;accent-color:#ffb250}
+.score{display:flex;position:relative;overflow:auto;margin:10px 0 14px;background:#111214;padding:10px 0;border-radius:8px}
+.score>div{color:#ffb250;padding:0 9px;position:sticky;left:0;background:#111214;z-index:1}
+.score button{flex:1;min-width:38px;border:none;border-radius:0;padding:0;background:transparent}
+.score span,.score em{display:block;font:bold 15px/23px monospace;text-align:center}
+.score button span{background:linear-gradient(transparent 48%,#696561 48% 52%,transparent 52%);text-shadow:1px 1px 2px black}
+.score em{color:#ffb250;font-size:12px;margin-top:6px}
+.score button:is(.lit,:hover,:focus-visible){background:#703b12;color:#fff4b8}
+.practice [data-demo]{color:#ffb250;margin-right:6px}
+.try{display:block;padding:14px 0;border-top:1px solid #49433c;line-height:1.55;cursor:pointer}
+.try b{color:#ffb250;margin-right:6px}
+.try input{width:18px;height:18px;vertical-align:middle;accent-color:#ffb250}
+#school main>div{min-width:0}
+@media(max-width:600px){.practice img{float:none;width:100%;margin:8px 0}.score button{min-width:32px}}
