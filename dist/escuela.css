@@ -16,10 +16,10 @@ footer .social,footer .social a{display:flex;align-items:center;gap:10px}footer 
 @media(max-width:530px){.labCard{padding:12px}.labGrid{gap:8px}.labCard h3{font-size:17px}#school .labCard p{font-size:14px}.board{margin:0 -10px}.lab .filters label{width:100%}}
 
 @media screen {
- html{background:#080e21}
- body{background:transparent;isolation:isolate;min-height:100vh}
- body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(115deg,#090f205c,#10112280),url(fondo-musical.jpg) center/100% 100% no-repeat}
+ html{background:#101112}
+ body{background:#101112;isolation:isolate;min-height:100vh}
+ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;mix-blend-mode:lighten;filter:grayscale(1) contrast(1.16) sepia(.8) saturate(1.65);opacity:.48;background:url(fondo-musical.jpg) center/100% 100% no-repeat}
  @media(max-aspect-ratio:6/5){
-  body::before{background:linear-gradient(#070d2080,#080e21bd),url(fondo-musical.jpg) left top/auto 100% no-repeat}
+  body::before{opacity:.32;background:url(fondo-musical.jpg) left top/auto 100% no-repeat}
  }
 }
