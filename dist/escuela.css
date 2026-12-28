@@ -15,17 +15,11 @@ footer .social,footer .social a{display:flex;align-items:center;gap:10px}footer 
 @media(max-width:900px){.labGrid{grid-template-columns:1fr 1fr}.lab main{grid-template-columns:100%}#links details{position:static}#links details>div{top:100%;left:0;width:100%;max-height:58vh;overflow:auto}#links{gap:14px;padding-bottom:8px}#links summary{font-size:14px}}
 @media(max-width:530px){.labCard{padding:12px}.labGrid{gap:8px}.labCard h3{font-size:17px}#school .labCard p{font-size:14px}.board{margin:0 -10px}.lab .filters label{width:100%}}
 
-/* El escenario ocupa los márgenes. La zona de lectura conserva el contraste. */
 @media screen {
- html{background:#090b10}
+ html{background:#080e21}
  body{background:transparent;isolation:isolate;min-height:100vh}
- body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(90deg,#080a1038,#080b11bf 15%,#0b0d12aa 50%,#080b11bf 85%,#080a1038),linear-gradient(#05070c52,transparent 30%,#06090e52),url(escenario.jpg) center/100% 100% no-repeat}
- header,footer,#school>section,#school>p{text-shadow:0 1px 5px #000}
- @media(max-width:1150px){
-  body::before{background:linear-gradient(90deg,#080b1166,#080b11d9 8% 92%,#080b1166),url(escenario.jpg) center/100% 100% no-repeat}
- }
+ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(115deg,#090f205c,#10112280),url(fondo-musical.jpg) center/100% 100% no-repeat}
  @media(max-aspect-ratio:6/5){
-  body::before{background:linear-gradient(#070a1040,#080a10de 25%,#0c0e12 60%),url(escenario.jpg) center top/100% auto no-repeat,#0c0e12}
-  #links{background:#0b0e13d9;border-radius:10px;padding:12px}
+  body::before{background:linear-gradient(#070d2080,#080e21bd),url(fondo-musical.jpg) left top/auto 100% no-repeat}
  }
 }
