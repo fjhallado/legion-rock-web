@@ -9,3 +9,4 @@ a{color:#ffb250;text-decoration:none;font-weight:bold}header a{color:#ded9cf;fon
 @media(max-width:1050px){header{display:block;padding:18px 0}#links{justify-content:flex-start;margin-top:12px;gap:12px 16px}}
 .firma{width:min(244px,82vw);height:auto;vertical-align:middle}footer .firma{width:min(180px,55vw)}
 @media(max-width:1150px){header{display:block;padding:10px 0 16px}#links{justify-content:flex-start;margin-top:8px}header .firma{display:block;margin:auto}}
+footer .social,footer .social a{display:flex;align-items:center;gap:10px}footer .social{gap:20px;flex-wrap:wrap}footer .social a{color:#fff3dd}footer .social a:hover,#total{color:#ffb443}#total{font-variant-numeric:tabular-nums;margin-left:4px}footer>div:last-child{width:100%;font-size:13px}

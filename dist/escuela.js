@@ -89,3 +89,25 @@ else if(h==='buscar'){out.innerHTML='<h2>Buscar clases</h2><input id=query type=
 else if(h!=='plan')out.innerHTML=home()
 scrollTo(0,0)}
 window.onhashchange=route;route()
+
+if(/^https?:$/.test(location.protocol)){
+ let busy=false
+ async function cuenta(){
+  if(busy||document.hidden)return
+  busy=true
+  try{
+   const nueva=Date.now()-Number(sessionStorage.getItem('lr-visita')||0)>=1800000
+   const response=await fetch('/api/visitas',{method:nueva?'POST':'GET',headers:{'X-Visita':'1'},cache:'no-store'})
+   if(!response.ok)throw Error()
+   const {total}=await response.json()
+   if(!Number.isSafeInteger(total))throw Error()
+   sessionStorage.setItem('lr-visita',Date.now())
+   $('total').textContent=total.toLocaleString('es-ES')
+   $('visitas').hidden=false
+  }catch{ $('visitas').hidden=true }
+  finally{busy=false}
+ }
+ cuenta()
+ document.addEventListener('visibilitychange',cuenta)
+ window.addEventListener('hashchange',cuenta)
+}
