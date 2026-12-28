@@ -2,7 +2,7 @@ process.chdir("dist")
 const fs=require('fs'),window={},location={hash:'',href:'https://test/'},scrollTo=()=>{}
 let els={},localStorage={},document={getElementById:id=>els[id]??={add(){},append(){},querySelectorAll:()=>[]},createElement:()=>({}),querySelectorAll:()=>[]},Option=function(){}
 eval(fs.readFileSync('index.html','utf8').split('<script>')[1].split('</script>')[0]+';'+fs.readFileSync('escuela.js','utf8')+`
-for(let j=0;j<30;j++){location.hash='#clase-'+(j+1);route();if(/undefined|NaN/.test($('school').innerHTML))throw Error(j);studio(j)}
+for(let j=0;j<30;j++){location.hash='#clase-'+(j+1);route();if(/undefined|NaN/.test($('school').innerHTML))throw Error(j);if(/youtube/i.test($('school').innerHTML))throw Error(j)}
 for(let j=0;j<28;j++)render(j)
 for(let r=0;r<12;r++){
  for(let k=0;k<8;k++){
