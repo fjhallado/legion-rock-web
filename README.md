@@ -6,9 +6,9 @@ El sitio estático está en dist. Para probarlo localmente ejecuta `python3 -m h
 
 Ejecuta `node tests/escuela.cjs` desde la raíz con Node 22. Comprueba las 30 clases, las 28 sesiones y los diagramas. El navegador conserva el progreso por dispositivo y dominio.
 
-## Automatización privada
+## GitHub Pages
 
-GitHub Actions ejecuta las pruebas en cada push y pull request. También se pueden lanzar desde Actions → Validar Legión Rock. El flujo no despliega la web ni genera artefactos. Sites sigue siendo independiente.
+GitHub Actions ejecuta las pruebas en cada push y pull request. También se pueden lanzar desde Actions → Validar Legión Rock. Activa Settings → Pages → GitHub Actions y ejecuta el flujo en main. Cada push posterior a main publica la web si supera las pruebas. GitHub Pages omite el contador de visitas. Sites sigue siendo independiente.
 
 Para instalar desde el ZIP descomprimido en una carpeta nueva, necesitas Git, GitHub CLI y Node.js 22 o superior. Inicia sesión con gh auth login en la cuenta fjhallado con permiso para subir workflows y ejecuta bash instalar.sh en esta carpeta (Git Bash en Windows). El instalador solo admite un destino privado vacío.
 

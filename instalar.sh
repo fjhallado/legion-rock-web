@@ -14,7 +14,7 @@ refs=$(g ls-remote "$url")
 test -z "$refs" || { echo 'El repositorio ya tiene contenido. Se cancela la subida.'; exit 1; }
 test ! -e .git || { echo 'Usa una copia nueva del ZIP'; exit 1; }
 git init -b main
-git add dist tests .github/workflows/validar.yml README.md instalar.sh
+git add scripts dist tests .github/workflows/validar.yml README.md instalar.sh
 git -c user.name=fjhallado -c user.email=fjhallado@users.noreply.github.com commit -m 'Legión Rock y pruebas privadas'
 git remote add origin "$url"
 g push -u origin main

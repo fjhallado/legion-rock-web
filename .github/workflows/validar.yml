@@ -7,7 +7,6 @@ permissions:
   contents: read
 jobs:
   validar:
-    if: github.event.repository.private == true
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -26,3 +25,44 @@ jobs:
           do
             test -s "dist/$file"
           done
+  publicar:
+    needs: validar
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Comprobar si Pages está habilitado
+        id: pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          enabled=$(gh api "repos/$GITHUB_REPOSITORY" --jq .has_pages)
+          echo "enabled=$enabled" >> "$GITHUB_OUTPUT"
+          if [ "$enabled" != true ]; then
+            echo "::warning::Activa Settings > Pages > GitHub Actions y ejecuta el flujo manualmente."
+            echo 'Pages pendiente de activación. No se ha publicado la web.' >> "$GITHUB_STEP_SUMMARY"
+            if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then exit 1; fi
+          fi
+      - uses: actions/checkout@v5
+        if: steps.pages.outputs.enabled == 'true'
+        with:
+          persist-credentials: false
+      - name: Preparar solo la web estática
+        if: steps.pages.outputs.enabled == 'true'
+        run: bash scripts/pages.sh
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.pages.outputs.enabled == 'true'
+        with:
+          path: _site
+      - uses: actions/deploy-pages@v4
+        if: steps.pages.outputs.enabled == 'true'
+        id: deploy
