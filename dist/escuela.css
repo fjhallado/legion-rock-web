@@ -33,3 +33,13 @@ footer .social,footer .social a{display:flex;align-items:center;gap:10px}footer 
 .try input{width:18px;height:18px;vertical-align:middle;accent-color:#ffb250}
 #school main>div{min-width:0}
 @media(max-width:600px){.practice img{float:none;width:100%;margin:8px 0}.score button{min-width:32px}}
+#links details>div{max-height:68vh;overflow-y:auto}
+.guide{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:15px;margin-bottom:32px}
+.guide>small,.guide>h2{grid-column:1/-1}
+.guide article{margin:0}.guide a.row{display:flex;justify-content:space-between}
+.maps [aria-pressed=true]{background:#ffb250;color:#161616}
+.maps .filters{gap:7px}.maps button{padding:9px}
+.wood{overflow:auto;background:#181614;border-radius:10px}
+.wood svg{display:block;width:100%;max-height:360px}
+.wood text{text-anchor:middle;fill:#fff0d6;font:600 18px system-ui}
+.wood g{cursor:pointer}.wood g:is(:hover,:focus,.playing) circle{fill:#ffb250;stroke:white;stroke-width:3}

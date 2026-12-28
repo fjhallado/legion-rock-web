@@ -2,7 +2,7 @@ process.chdir("dist")
 const fs=require('fs'),window={},location={hash:'',href:'https://test/'},scrollTo=()=>{}
 let els={},localStorage={},document={getElementById:id=>els[id]??={add(){},append(){},querySelectorAll:()=>[]},createElement:()=>({}),querySelectorAll:()=>[]},Option=function(){}
 eval(fs.readFileSync('index.html','utf8').split('<script>')[1].split('</script>')[0]+';'+fs.readFileSync('escuela.js','utf8')+`
-for(let j=0;j<30;j++){location.hash='#clase-'+(j+1);route();if(/undefined|NaN/.test($('school').innerHTML))throw Error(j);if(/youtube/i.test($('school').innerHTML))throw Error(j)}
+for(let j=0;j<60;j++){location.hash='#clase-'+(j+1);route();if(/undefined|NaN/.test($('school').innerHTML))throw Error(j);if(/youtube/i.test($('school').innerHTML))throw Error(j)}
 workshops.forEach((w,i)=>{
  if(w.length!==9||showLesson(i).split('data-demo=').length!==3)throw Error('Taller '+i)
  for(const score of [w[4],w[6]])for(const x of score.split(' ')){
@@ -10,8 +10,13 @@ workshops.forEach((w,i)=>{
  for(const [r,n] of studyNotes(x))if(!Number.isInteger(n)||r<0||r>5||n>22)throw Error(x)
  }
 })
-if(workshops.length!==30)throw Error('Faltan talleres')
+if(workshops.length!==60)throw Error('Faltan talleres')
 if(showLesson(0).split("data-string=").length!==7||showLesson(0).split("<img ").length!==4||!showLesson(1).includes("Ahora toca tú"))throw Error("Clase inicial")
+for(let i=30;i<60;i++){
+ if(!showLesson(i).includes('id=mapArea')||!fs.existsSync(studyPhotos[i]+'.jpg'))throw Error('Mapa '+i)
+ for(let j=0;j<(i===35?5:2);j++)if(/undefined|NaN/.test(atlas(i,j)))throw Error('Mapa inválido '+i)
+}
+for(const box of boxFrets)box.forEach((pair,k)=>pair.forEach(n=>{if(![0,3,5,7,10].includes((openMidi[k]+n-33)%12))throw Error('Pentatónica '+k+' '+n)}))
 for(let j=0;j<28;j++)render(j)
 for(let r=0;r<12;r++){
  for(let k=0;k<8;k++){
