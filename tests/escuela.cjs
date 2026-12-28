@@ -1,8 +1,20 @@
 process.chdir("dist")
 const fs=require('fs'),window={},location={hash:'',href:'https://test/'},scrollTo=()=>{}
-let els={},localStorage={},document={getElementById:id=>els[id]??={add(){},append(){}},createElement:()=>({}),querySelectorAll:()=>[]},Option=function(){}
+let els={},localStorage={},document={getElementById:id=>els[id]??={add(){},append(){},querySelectorAll:()=>[]},createElement:()=>({}),querySelectorAll:()=>[]},Option=function(){}
 eval(fs.readFileSync('index.html','utf8').split('<script>')[1].split('</script>')[0]+';'+fs.readFileSync('escuela.js','utf8')+`
 for(let j=0;j<30;j++){location.hash='#clase-'+(j+1);route();if(/undefined|NaN/.test($('school').innerHTML))throw Error(j);studio(j)}
 for(let j=0;j<28;j++)render(j)
+for(let r=0;r<12;r++){
+ for(let k=0;k<8;k++){
+  lab('acordes',r,k)
+  for(let b=0;b<2;b++){
+   const p=shapeAt(r,k,b)
+   const got=p.frets.flatMap((f,j)=>f===null?[]:[(openMidi[j]+f-45-r+24)%12])
+   if(got.some(t=>!tones[k].includes(t))||tones[k].some(t=>!got.includes(t)))throw Error([r,k,b,got])
+  }
+ }
+ for(let q=0;q<13;q++)lab('escalas',r,q)
+ for(let q=0;q<2;q++)lab('armonia',r,q)
+}
 for(let j=0;j<12;j++)for(let f of formulas)if(/NaN|undefined/.test(neck(j,f)))throw Error()
 console.log(lessons.length,Object.keys(shapes).length)`)

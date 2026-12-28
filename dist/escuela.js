@@ -43,7 +43,7 @@ function grid(){return '<div class="grid">'+courses.map((c,i)=>link('curso-'+(i+
 function home(){return `<div class="cover"><small>DE AUTODIDACTA A AUTODIDACTA</small><h1>Tu guitarra.<br><i>Tu primer pulso.</i></h1><p>Aprendí a tocar por mi cuenta, sin saber leer música. Aquí comparto los ejercicios que me habría gustado tener al empezar. Coge tu guitarra y toca conmigo.</p><a class="cta" href="#toca">▶ Calentar gratis</a><a class="alt" href="#semana">Mi primera semana</a></div>
 <section><h2>Empieza por aquí</h2><a href="#clase-1">Cómo afinar →</a></section>
 <div class="intro"><div><small>01 / PRÁCTICA GUIADA</small><h2>Cuatro dedos, dos cuerdas</h2><p>Sigue la luz naranja y toca un traste con cada clic. Son tres ejercicios en menos de dos minutos.</p><a href="#toca">Abrir el reproductor →</a></div><a href="#toca" aria-label="Practicar ahora"><img src="muestra.jpg" alt="Ejercicio de tablatura iluminada"></a></div>
-<section><h2>Explora los cursos</h2><span>${completed.size} / 30 clases</span></section>${grid()}`}
+<section><h2>Laboratorios</h2><a href="#laboratorios">Ver todos →</a></section>${labGrid()}<section><h2>Explora los cursos</h2><span>${completed.size} / 30 clases</span></section>${grid()}`}
 const week=['Una cuerda','Cambio de cuerda','Recorrido inverso','Independencia','Pulso constante','Toca con batería','Graba tu progreso']
 function kit(){return `<div class="cover"><small>CUADERNO DIGITAL &nbsp; / &nbsp; EN PREPARACIÓN</small><h1>Mi primera<br><i>semana.</i></h1><p>Siete días de práctica para quien acaba de coger la guitarra. Con cinco minutos al día vas a trabajar la coordinación de ambas manos.</p><a class="cta" href="#toca">Probar el calentamiento gratis →</a></div><main><div><h2>Tu recorrido</h2>${week.map((t,j)=>'<div class="row"><small>DÍA 0'+(j+1)+'</small>'+t+'</div>').join('')}</div><aside><article><small>PAQUETE DESCARGABLE</small><h2>Qué incluye</h2><p>Una guía de siete días con registro de práctica, tres versiones del calentamiento a 50, 60 y 75 BPM y una base de batería para tocar sin conexión.</p><p>La venta todavía no está abierta.</p><a href="#toca">Ver la muestra gratuita →</a></article></aside></main>`}
 function player(){return `<small>PRÁCTICA GRATUITA / INICIACIÓN</small><h2>Calienta conmigo</h2><main><div><video controls playsinline preload="metadata" poster="muestra.jpg" id="warm" src="calentamiento.mp4"></video><div class="filters"><select aria-label="Velocidad del vídeo" id="pace"><option value="50">50 BPM</option><option value="60" selected>60 BPM</option><option value="75">75 BPM</option></select><label><input id="repeat" type="checkbox"> Repetir ejercicio</label></div><div id="parts">${['Sube · 5 6 7 8','Baja · 8 7 6 5','Alterna · 5 7 6 8'].map((t,j)=>'<button data-part="'+j+'">'+t+'</button>').join('')}</div>
@@ -62,7 +62,7 @@ v.onended=()=>{if($('repeat').checked){v.currentTime=part*36;v.play()}}
 }
 const chordsHtml=s=>'<div class="chords">'+s.split(' ').map(chord).join('')+'</div><p>De sexta a primera, de izquierda a derecha. × silenciada · ○ al aire · 1 índice · 2 medio · 3 anular · 4 meñique.</p>'
 function visual(s){if(s=='tab')return '<pre>e|-----------------\nB|-----------------\nG|-----------------\nD|-----------------\nA|---------0-1-2-3-\nE|-0-1-2-3---------</pre>'
-if(s.startsWith('@')){let [r,k]=s.slice(1).split(',').map(Number);degrees=false;return neck(r,formulas[k])+'<p>Primera cuerda arriba. La tónica aparece en naranja. Los números inferiores indican trastes.</p>'+link('mastil-'+r+'-'+k,'Explorar esta escala →')}
+if(s.startsWith('@')){let [r,k]=s.slice(1).split(',').map(Number);degrees=false;return neck(r,formulas[k])+'<p>Primera cuerda arriba. La tónica aparece en naranja. Los números inferiores indican trastes.</p>'+link('escalas-'+r+'-'+k,'Explorar esta escala →')}
 return chordsHtml(s)}
 function showLesson(i){let [t,p,x,q,a,s]=lessons[i],g=group(i);localStorage.ultima=i+1
 return link('curso-'+(g+1),'← '+courses[g])+'<main><div><small>CLASE '+num(i)+' / 30</small><h2>'+t+'</h2><p>'+p+'</p><article>'+visual(s)+'</article><h2>Ahora toca tú</h2><p>'+x+'</p><details><summary>'+q+'</summary><p>'+a+'</p></details><section><button id=finish>'+(completed.has(i)?'✓ Completada':'Marcar como hecha')+'</button>'+link(i===29?'inicio':'clase-'+(i+2),i===29?'Volver a la escuela':'Siguiente →','cta')+'</section></div><aside><article><small>EN ESTE CURSO</small>'+Array.from({length:5},(_,j)=>row(g*5+j)).join('')+'</article>'+link('youtube-'+(i+1),'Preparar esta clase en YouTube ↗')+'</aside></main>'}
@@ -70,12 +70,117 @@ function studio(i){let [t,p,x,q,a]=lessons[i]
 return '<small>PARA PROFESORES / YOUTUBE</small><h2>Del aula al canal</h2><p>Una serie por curso. Publica una clase semanal y usa el reto como vídeo corto de seguimiento.</p><select aria-label="Elegir episodio" id=episode>'+options(lessons.map((l,j)=>num(j)+' · '+l[0]),i)+'</select><main><article id=script><small>'+courses[group(i)]+'</small><h2>'+t+'</h2><h3>0:00 · Abre con una pregunta</h3>'+q+'<h3>0:20 · Explica con la guitarra</h3>'+p+'<h3>1:30 · Primer plano de las manos</h3>'+x+'<h3>3:30 · Reto para los comentarios</h3>Pide al alumno que responda antes de revelar la solución. '+a+' Invítale a contar qué le costó más.</article><aside><article><h2>Short de 30 segundos</h2><p>'+q+' Deja tres segundos para pensar. Muestra la respuesta en el mástil y cierra con la invitación a practicar.</p></article><article><h2>Descripción del vídeo</h2><p>'+t+' · '+x+'</p><p style="overflow-wrap:anywhere">Clase y ejercicios<br>'+location.href.split('#')[0]+'#clase-'+(i+1)+'</p><p>Comprueba el acceso público antes de compartir el enlace.</p>'+link('clase-'+(i+1),'Ver clase →')+'</article></aside></main><button onclick="window.print()">Imprimir guion</button>'}
 let target,base
 function sound(){ctx??=new AudioContext();ctx.resume();[0,target].forEach((v,j)=>{let o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+j*.72;o.frequency.value=base*2**(v/12);o.connect(g).connect(ctx.destination);g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.16,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+.6);o.start(t);o.stop(t+.62)})}
+const labItems=[
+ ['acordes','Acordes','Elige la raíz y compara dos posiciones. Escucha el acorde completo o cuerda por cuerda.','♯'],
+ ['escalas','Escalas','Recorre el mástil, toca las notas y descubre el sonido de cada modo.','♬'],
+ ['armonia','Armonía','Descubre los siete acordes de una tonalidad y transpón una progresión.','Ⅳ'],
+ ['oido','Oído','Escucha dos notas y entrena el reconocimiento de intervalos.','♫']]
+function labGrid(){return '<div class="labGrid">'+labItems.map(([h,t,d,s])=>link(h,'<span>'+s+'</span><h3>'+t+' ↗</h3><p>'+d+'</p>','labCard')).join('')+'</div>'}
+const roots=['La','Si♭','Si','Do','Do♯','Re','Mi♭','Mi','Fa','Fa♯','Sol','Sol♯']
+const symbols=['A','B♭','B','C','C♯','D','E♭','E','F','F♯','G','G♯']
+const kinds=['Mayor','Menor','Séptima dominante','Menor séptima','Mayor séptima','Quinta','Suspendido 4','Disminuido']
+const suffix=['','m','7','m7','maj7','5','sus4','dim']
+const tones=[[0,4,7],[0,3,7],[0,4,7,10],[0,3,7,10],[0,4,7,11],[0,7],[0,5,7],[0,3,6]]
+// Offsets from the root fret and fretting fingers, low E to high E.
+const movable=[
+ ['022100 134211','x02220 x12341'],
+ ['022000 134111','x02210 x13421'],
+ ['020100 131211','x02020 x13141'],
+ ['020000 131111','x02010 x13121'],
+ ['0x110x 1x231x','x02120 x13241'],
+ ['022xxx 134xxx','x022xx x134xx'],
+ ['022200 123411','x02230 x12341'],
+ ['0120xx 1231xx','x0121x x1243x']]
+function shapeAt(root,type,bass){
+ const [steps,fingers]=movable[type][bass].split(' ')
+ const first=(root-(bass?0:7)+12)%12||12
+ return {first,fingers,frets:[...steps].map(v=>v==='x'?null:first+Number(v))}
+}
+const openMidi=[40,45,50,55,59,64]
+function position(p){
+ let g=''
+ for(let i=0;i<5;i++)g+=line(23,49+i*24,123,49+i*24)
+ g+=label(10,65,p.first,'#ffb456',12)
+ p.frets.forEach((v,j)=>{let x=23+j*20;g+=line(x,49,x,145,2-j*.26)+(v===null?label(x,41,'×'):dot(x,61+(v-p.first)*24,p.fingers[j],'#ffaf49',10))})
+ return '<svg viewBox="0 24 146 128" aria-label="Trastes '+p.frets.map(x=>x??'×').join(' ')+'">'+g+'</svg>'
+}
+let stopNotes=()=>{}
+function listen(seq,step=.4,mark=()=>{}){
+ stopNotes();ctx??=new AudioContext();ctx.resume()
+ const bus=ctx.createGain(),timers=[];bus.connect(ctx.destination)
+ seq.forEach((m,j)=>{
+  let o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+.035+step*j
+  o.type='triangle';o.frequency.value=440*2**((m-69)/12)
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.12,t+.009);g.gain.exponentialRampToValueAtTime(.0001,t+1.25)
+  o.connect(g).connect(bus);o.start(t);o.stop(t+1.3)
+  timers.push(setTimeout(()=>mark(j),35+step*j*1000))
+ })
+ timers.push(setTimeout(()=>{mark(-1);bus.disconnect()},1400+step*seq.length*1000))
+ stopNotes=()=>{timers.forEach(clearTimeout);bus.disconnect();mark(-1)}
+}
+const pick=(id,labelText,values,v)=>'<label>'+labelText+'<select id="'+id+'">'+options(values,v)+'</select></label>'
+const idx=(value,max,fallback)=>/^\d+$/.test(value)&&Number(value)<max?Number(value):fallback
+function lab(h,n,k){
+ const area=$('school'),a=h==='acordes',b=h==='armonia',title=labItems.find(x=>x[0]===h)[1]
+ let r=idx(n,12,b?3:0),q=idx(k,b?2:a?8:scales.length,b?0:a?1:3)
+ let start=4,ints=false,bass=0
+ area.innerHTML='<div class="lab">'+link('laboratorios','← Todos los laboratorios')+'<h2>Laboratorio de '+title.toLowerCase()+'</h2><div class="filters">'+pick('lrRoot','Tónica',roots.map((x,j)=>x+' · '+symbols[j]),r)+pick('lrKind',b?'Tonalidad':a?'Acorde':'Escala',b?['Mayor','Menor natural']:a?kinds:scales,q)+(b?'':a?pick('bass','Posición',['Raíz en 6ª','Raíz en 5ª'],0):pick('zone','Zona del mástil',Array.from({length:11},(_,j)=>(j+1)+' – '+(j+7)),3))+'</div><div id="labView"></div></div>'
+ function draw(){
+  stopNotes()
+  let v=$('labView')
+  const f=b?formulas[q+1]:a?tones[q]:formulas[q]
+  if(b){
+   const types=q?[1,7,0,1,1,0,0]:[0,1,1,0,0,1,7],roman=q?['i','ii°','III','iv','v','VI','VII']:['I','ii','iii','IV','V','vi','vii°']
+   const ids=f.map(x=>(x+r)%12),ch=j=>symbols[ids[j]]+suffix[types[j]]
+   const prog=q?[0,5,2,6]:[0,4,5,3]
+   v.innerHTML='<article><small>ACORDES DE LA TONALIDAD</small><p>Pulsa un grado para escucharlo. Abre su diagrama para practicar la posición.</p><div class="degrees">'+ids.map((x,j)=>'<div><button data-degree="'+j+'">'+roman[j]+'<br><b>'+ch(j)+'</b></button>'+link('acordes-'+x+'-'+types[j],'Diagrama ↗')+'</div>').join('')+'</div></article><article><small>TRANSPÓN LA RUEDA</small><h2>'+prog.map(ch).join(' · ')+'</h2><p>'+prog.map(j=>roman[j]).join(' – ')+' · Cuatro pulsos por acorde. Cambia la tónica y observa qué acordes ocupan los mismos grados.</p>'+link('escalas-'+r+'-'+(q+1),'Ver la escala en el mástil →')+'</article>'
+   v.querySelectorAll('[data-degree]').forEach(el=>el.onclick=()=>{let j=+el.dataset.degree;listen(tones[types[j]].map(t=>45+ids[j]+t),.015)})
+   return
+  }
+  const pos=a?shapeAt(r,q,bass):null
+  if(a)start=Math.max(1,pos.first-2)
+  const seq=a?pos.frets.flatMap((x,j)=>x===null?[]:[openMidi[j]+x]):[...f,12].map(x=>45+r+x+12*Math.ceil((40+start-45-r)/12))
+  const map=f.map(x=>roots[(r+x)%12]+' · '+(!a&&q===7&&x===6?'♯4':interval[x])).join('　')
+  const old=degrees;degrees=ints
+  let board=neck(r,f,start).replaceAll("La♯","Si♭").replace('role="img"','role="group"');if(ints&&!a&&q===7)board=board.replaceAll('♭5','♯4')
+  degrees=old
+  v.innerHTML='<main><article><small>'+ (a?'NOTAS DEL ACORDE':'MAPA DE LA ESCALA')+'</small><h2>'+ (a?symbols[r]+suffix[q]:roots[r]+' · '+scales[q])+'</h2><p>'+map+'</p><div class="board">'+board+'</div><p id="pressed" aria-live="polite">Pulsa un círculo para escuchar esa nota.</p><button id="notation">'+(ints?'Ver notas':'Ver intervalos')+'</button><p>Primera cuerda arriba. La tónica aparece en naranja. Los números inferiores indican trastes. Usamos un solo nombre por sonido, por ejemplo Si♭ equivale a La♯.</p></article><aside><article>'+(a?'<small>POSICIÓN · TRASTE '+pos.first+'</small>'+position(pos)+'<p>De 6ª a 1ª · '+pos.frets.map(x=>x??'×').join(' – ')+'</p><p>1 índice · 2 medio · 3 anular · 4 meñique. × silenciada. Si se repite el índice, usa cejilla.</p><button id="together">▶ Acorde</button> ':'<small>ESCUCHA Y REPITE</small><p>Canta cada nota antes de pulsarla. Vuelve a la tónica y comprueba la afinación.</p>'+pick('rate','Velocidad',['50 BPM','70 BPM','90 BPM','120 BPM'],1))+'<button class="cta" id="runLab">▶ '+(a?'Arpegio':'Escala')+'</button><button id="quiet">Parar</button><p id="now" aria-live="polite"></p></article><article>'+link(a?'mastil':'armonia-'+r+'-'+(q===2?1:0),a?'Diccionario de 32 acordes →':'Explorar la armonía mayor o menor →')+'</article></aside></main>'
+  const dots=[...v.querySelectorAll('.board circle[r="15"]')]
+  function highlight(j){dots.forEach(c=>c.classList.toggle('ring',j>=0&&+c.dataset.midi===seq[j]));$('now').textContent=j<0?'':roots[(seq[j]+3)%12]}
+  dots.forEach(c=>{
+   const string=Math.round((+c.getAttribute('cy')-25)/32),fret=start+Math.round((+c.getAttribute('cx')-76)/84),m=openMidi[5-string]+fret
+   c.dataset.midi=m
+   const desc=roots[(m+3)%12]+' · Cuerda '+(string+1)+' · Traste '+fret
+   c.setAttribute('tabindex','0');c.setAttribute('role','button');c.setAttribute('aria-label',desc)
+   c.onclick=()=>{listen([m],.2,j=>c.classList.toggle('ring',j===0));$('pressed').textContent=desc}
+   c.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();c.onclick()}}
+  })
+  $('notation').onclick=()=>{ints=!ints;draw()}
+  if(a)$('together').onclick=()=>listen(seq,.012)
+  $('runLab').onclick=()=>listen(seq,a ? 0.43 : 60/[50,70,90,120][+$('rate').value],highlight)
+  $('quiet').onclick=()=>stopNotes()
+ }
+ $('lrRoot').onchange=e=>{r=+e.target.value;draw()}
+ $('lrKind').onchange=e=>{q=+e.target.value;draw()}
+ if(a)$('bass').onchange=e=>{bass=+e.target.value;draw()}
+ else if(!b)$('zone').onchange=e=>{start=1+Number(e.target.value);draw()}
+ draw()
+}
+if(typeof document.addEventListener==='function'){
+ const close=()=>document.querySelectorAll('#links details[open]').forEach(d=>d.open=false)
+ document.addEventListener('click',e=>{if(!e.target.closest('#links details')||e.target.closest('a'))close()})
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.querySelector('#links details[open] summary')?.focus();close()}})
+}
+
 function route(){
+stopNotes();
 let [h,n,k]=location.hash.slice(1).split('-'),i=Number(n)-1,out=$('school')
 document.querySelectorAll('audio,video').forEach(el=>el.pause());if(timer)$('play').click()
 $('practice').hidden=h!=='plan';out.hidden=h==='plan'
 document.querySelectorAll('header a').forEach(a=>a.classList.toggle('here',a.hash==='#'+(h||'inicio')))
-if(h==='toca'){out.innerHTML=player();setupPlayer()}else if(h==='semana')out.innerHTML=kit();else if(h==='curso'&&courses[i])out.innerHTML=link('inicio','← Cursos')+'<div class="course"><small>'+levels[i]+'</small><h2>'+courses[i]+'</h2>'+lessons.slice(i*5,i*5+5).map((_,j)=>row(i*5+j)).join('')+'</div>'
+if(h==='laboratorios')out.innerHTML='<small>LEGIÓN ROCK</small><h2>Laboratorios</h2><p>Elige una herramienta para tocar, escuchar y comparar.</p>'+labGrid()+'<section>'+link('mastil','Ver el diccionario de acordes →')+'</section>'
+else if(['acordes','escalas','armonia'].includes(h))lab(h,n,k)
+else if(h==='toca'){out.innerHTML=player();setupPlayer()}else if(h==='semana')out.innerHTML=kit();else if(h==='curso'&&courses[i])out.innerHTML=link('inicio','← Cursos')+'<div class="course"><small>'+levels[i]+'</small><h2>'+courses[i]+'</h2>'+lessons.slice(i*5,i*5+5).map((_,j)=>row(i*5+j)).join('')+'</div>'
 else if(h==='clase'&&lessons[i]){out.innerHTML=showLesson(i);$('finish').onclick=()=>{completed.has(i)?completed.delete(i):completed.add(i);localStorage.clases=JSON.stringify([...completed]);route()}}
 else if(h==='youtube'){out.innerHTML=studio(lessons[i]?i:0);$('episode').onchange=e=>location.hash='youtube-'+(+e.target.value+1)}
 else if(h==='mastil'){
