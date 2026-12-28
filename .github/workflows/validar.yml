@@ -18,7 +18,7 @@ jobs:
       - run: node tests/escuela.cjs
       - name: Comprobar archivos
         run: |
-          for file in index.html escuela.css escuela.js anton.ttf bateria.mp3 calentamiento.mp4 muestra.jpg inicio.jpg portada.jpg estudio.jpg tecnica.jpg guitar.jpg OFL.txt
+          for file in index.html firma.webp escuela.css escuela.js anton.ttf bateria.mp3 calentamiento.mp4 muestra.jpg inicio.jpg portada.jpg estudio.jpg tecnica.jpg guitar.jpg OFL.txt
           do
             test -s "dist/$file"
           done
