@@ -1,0 +1,87 @@
+<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Legión Rock · Escuela de guitarra PULSO</title><meta name="description" content="Aprende guitarra con PULSO, la escuela de Legión Rock. Clases de rock y blues, tablaturas interactivas y bases para practicar a tu ritmo.">
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#f6f5ef;color:#20221f;font:16px Arial,sans-serif;max-width:1160px;padding:0 4% 60px}header,section,nav,summary,.line{display:flex;align-items:center;justify-content:space-between;gap:12px}header{height:86px}strong{font-size:29px;letter-spacing:-1.6px}strong i{color:#e44b22}button,select,input{font:inherit;accent-color:#ed552b}button,select{cursor:pointer;border:1px solid #d6d6cc;border-radius:10px;background:transparent;padding:10px 14px;color:inherit;font-weight:bold}button:hover,select:hover{border-color:#e65329}.hero{background:#ff683b;overflow:hidden;border-radius:22px;position:relative;padding:38px;color:#191c18}.hero svg{position:absolute;right:0;top:0;height:100%;width:46%}.hero div{position:relative;max-width:60%}small{font:bold 12px monospace;letter-spacing:1.3px}h1{font-size:clamp(34px,4.2vw,48px);letter-spacing:-.06em;margin:19px 0 12px}h2{letter-spacing:-1px;margin:0;font-size:25px}section{margin:28px 0 14px}nav button{flex:1;background:#fffdf8;padding:14px 0}nav span{display:block;font:12px monospace;margin-bottom:6px}.active,#play{background:#212420;color:white}.done:after{content:' ✓';color:#40986c}main{display:grid;grid-template-columns:2fr 1fr;gap:24px;margin-top:30px}article,details{background:#fffefa;border:1px solid #e3e1d8;border-radius:16px;padding:21px;margin-bottom:12px}summary{cursor:pointer;font-weight:bold;list-style:none}summary:after{content:'+';font-size:21px}details[open] summary:after{content:'−'}summary b{flex:1}em{color:#706f65;font:13px monospace}input[type=checkbox]{width:21px;height:21px;cursor:pointer;margin:0}p{line-height:1.55;color:#51534c}details p{margin:16px 0 0 33px}#tempo{font-size:48px;letter-spacing:-2px}input[type=range],textarea,#play{width:100%;margin-top:16px}textarea{padding:10px;background:#faf9f4;border:1px solid #ddd;border-radius:9px;font:15px Arial}article h2{margin-bottom:20px}progress{accent-color:#e9552a;width:105px;height:10px}#count{font-size:14px}#goal{margin:7px 0 18px}aside article:last-child{background:#e8ebdc}#pulse{color:#ef5626;opacity:.2}
+@media(max-width:740px){main{grid-template-columns:1fr;gap:4px}.hero{padding:24px 18px}.hero svg{width:27%;opacity:.65}.hero div{max-width:82%}nav{gap:4px}nav span{font-size:10px}section h2{font-size:20px}progress{display:none}details{padding:16px}header{height:70px}select{font-size:14px}}
+@font-face{font-family:Anton;src:url(anton.ttf)}
+body{background:#101112;color:#f5edda;max-width:1260px}header{height:74px}strong,h1,h2,#tempo{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.02em}strong i,small,#pulse,summary:after,details[open] summary:after{color:#ffac47}strong{font-style:italic;font-size:32px}.hero{background:linear-gradient(90deg,#241913 0%,#241913d9 33%,transparent 72%),url(guitar.jpg) right 35%/72% auto no-repeat,#241913;color:inherit;border-radius:10px;padding:34px}.hero:before{content:'';position:absolute;inset:0;background:#ff811a;mix-blend-mode:color;opacity:.62}h1{font-size:clamp(38px,6.6vw,88px);line-height:1.15;margin:10px 0 16px}.hero div{max-width:100%}h1 i{color:#ffab41}button,select,nav button,article,details,textarea,aside article:last-child{background:#1b1c1e;color:inherit;border-color:#353536;border-radius:9px}button:hover,select:hover{border-color:#ffac47}nav button{padding:10px;font-size:19px}nav span{display:inline;margin-right:6px}.active,#play{background:#ffab41;color:#161310}input,progress,input[type=range],input[type=checkbox]{accent-color:#ffab41}p,em,#count{color:#c6c2b9}main{grid-template-columns:minmax(0,1.9fr) minmax(310px,1fr)}article svg,details svg{display:block;width:100%;margin:12px auto}article p,details p{margin:12px 0 0;font-size:15px}.chords{display:flex;justify-content:space-around;gap:4px}.chords svg{max-width:140px;min-width:0}#map{background:#1b1c1e}#switch{font-size:13px}pre{overflow:auto;color:#ffd69a;background:#111;padding:14px;line-height:1.5}#goal{margin-top:5px}.bars{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:14px}.bars b{padding:9px;background:#302822;text-align:center;color:#ffba61}#focusTitle{font-size:30px}
+@media(max-width:740px){main{grid-template-columns:100%}.hero{padding:23px 15px;background-size:auto,cover,auto}.hero small{font-size:10px}nav span{display:block;margin:0}nav button{padding:8px 0}article{padding:14px}.hero div{max-width:100%}h1{font-size:10vw}.hero b{font-size:13px}#switch{padding:8px}h2{font-size:21px}}
+</style>
+<link rel="stylesheet" href="escuela.css"><header><a href="#inicio"><strong class="marca">Legión <i>Rock</i></strong></a><div id=links><a href="#inicio">Escuela PULSO</a><a href="#toca">Toca conmigo</a><a href="#semana">Pack semanal</a><a href="#mastil">Mástil y acordes</a><a href="#oido">Oído</a><a href="#plan">Plan de 28 días</a><a href="#youtube">YouTube</a><a href="#buscar">Buscar ↗</a></div></header><div id=school></div><div id=practice hidden><div id=count></div>
+<div class=hero><div><small>GUITARRA ELÉCTRICA &nbsp; / &nbsp; 28 DÍAS</small><h1>Rock <i>&amp;</i> Blues</h1><b id=sub></b></div></div>
+<section><h2>Plan de práctica</h2><select id=week aria-label=Semana></select></section><nav id=days></nav>
+<main><div><h2 id=focusTitle></h2><p id=goal></p><article id=map><div class=line><h2 id=scale></h2><button id=switch></button></div><div id=board></div><p id=caption></p></article><div id=list></div><button id=next></button></div><aside><article><h2>Acordes del día</h2><div id=charts></div></article><article><h2 class=line>Metrónomo <span id=pulse>●</span></h2><div class=line><button id=minus>−</button><div><b id=tempo>60</b> BPM</div><button id=plus>+</button></div><input aria-label=Tempo type=range id=speed min=35 max=200 value=60><button id=play>▶ Iniciar</button></article><article><h2>Diario de práctica</h2><label for=note>¿Qué salió limpio hoy?</label><textarea rows=4 id=note placeholder="Tempo, pasaje difícil y objetivo para mañana…"></textarea><p>Se guarda en este navegador.</p></article><article><b>Cuándo subir el tempo</b><p>Empieza a 60 BPM o más lento. Toca dos notas por pulso. Tras tres vueltas limpias, sube 3 BPM. Si pierdes el pulso, baja 5. Descansa si aparece tensión y para si hay dolor.</p></article></aside></main></div><footer><div><a class="marca" href="#inicio">Legión <i>Rock</i></a> · Escuela PULSO</div><div>© <span id="year">2026</span> Legión Rock. Todos los derechos reservados.</div><div>Tu progreso se guarda en este navegador.</div></footer>
+<script>
+document.getElementById("year").textContent=new Date().getFullYear()
+const $=id=>document.getElementById(id)
+const names='La La♯ Si Do Do♯ Re Mi♭ Mi Fa Fa♯ Sol Sol♯'.split(' '),tuning=[7,2,10,5,0,7],interval='1 ♭2 2 ♭3 3 4 ♭5 5 ♭6 6 ♭7 7'.split(' ')
+const shapes={A5:'577xxx-134xxx',D5:'x577xx-x134xx',E5:'x799xx-x134xx',A7:'x02020-x02030',D7:'xx0212-xx0213',E7:'020100-020100',Am:'x02210-x02310',G:'320003-210004',F:'xx3211-xx3211',D:'xx0232-xx0132',A:'x02220-x01230',Am7:'x02010-x02010',Dm7:'xx0211-xx0211',Em7:'020000-020000',Cmaj7:'x32000-x32000',Fmaj7:'xx3210-xx3210',G7:'320001-320001','Bm7♭5':'x2323x-x1324x'}
+function line(x,y,a,b,w=1){return '<path d="M'+x+' '+y+' L'+a+' '+b+'" stroke="#93897b" stroke-width="'+w+'"/>'}
+function label(x,y,t,c='#eee4d0',s=14){return '<text text-anchor="middle" x="'+x+'" y="'+y+'" fill="'+c+'" font-size="'+s+'" font-weight="bold">'+t+'</text>'}
+function dot(x,y,t,c,r){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'+label(x,y+5,t,'#111',r)}
+function chord(k){
+if(!shapes[k])throw Error(k)
+let [a,b]=shapes[k].split('-'),f=Math.min(...[...a].filter(v=>+v>0));if(f<4)f=1
+let g=label(73,20,k,'#ffb456',19)
+for(let j=0;j<=4;j++)g+=line(23,49+j*24,123,49+j*24,j===0&&f===1?4:1)
+if(f>1)g+=label(9,65,f)
+for(let j=0;j<6;j++){let x=23+j*20;g+=line(x,49,x,145,2-j*.26)}
+for(let j=0;j<6;j++){let x=23+j*20;g+=+a[j]?dot(x,61+(a[j]-f)*24,b[j],'#ffaf49',10):label(x,41,a[j]=='x'?'×':'○')}
+return '<svg role="img" aria-label="'+k+' '+a+'" viewBox="0 0 146 152">'+g+'</svg>'}
+let degrees=false
+function neck(root,scale,start=4,pattern){
+let g='<rect x="34" y="12" width="588" height="186" rx="4" fill="#36271f"/>'
+for(let j=0;j<=7;j++){let x=34+j*84;g+=line(x,12,x,198,3);if(j<7){g+=label(x+42,222,start+j);if([3,5,7,9].includes(start+j))g+='<circle cx="'+(x+42)+'" cy="105" r="6" fill="#847563"/>'}}
+for(let j=0;j<6;j++){let y=25+32*j;g+=line(34,y,622,y,1+j*.48)+label(15,y+5,['e','B','G','D','A','E'][j])
+for(let f=start;f<start+7;f++){let n=(tuning[j]+f)%12,v=(n-root+12)%12
+if(pattern?f>=5&&f<=8:scale.includes(v))g+=dot(76+84*(f-start),y,pattern?pattern.indexOf(String(f-4))+1:degrees?interval[v]:names[n],pattern?'#ffd89c':v===0?'#ffa72f':v===6?'#70c6e8':'#fff2d6',15)}}
+return '<svg viewBox="0 0 640 230" role="img" aria-label="Mástil de guitarra, primera cuerda arriba">'+g+'</svg>'}
+function tab(pat){let seq=[...pat].map(v=>+v+4);return '<pre>'+['e','B','G','D','A','E'].map((s,j)=>s+'|'+[5,4,3].map(q=>q===j?'-'+seq.join('-')+'-':'---------').join('')+'|').join('\n')+'</pre>'}
+function lesson(w,d,pat,ch,mode,root,color,notes){
+let chords=[['A5','D5','E5'],['A7','D7','E7'],['Am','G','F'],[ch]][w],r=w===3?names.indexOf(root[0].toUpperCase()+root.slice(1)):0
+let scale=[[0,3,5,7,10],[0,3,5,6,7,10],[0,2,3,5,7,8,10],[0,2,3,5,7,8,10].map(v=>(v-r+12)%12)][w]
+let title=['Pentatónica menor de La','Escala de blues en La','La menor natural',names[r]+' '+mode][w]
+function draw(){$('board').innerHTML=neck(r,scale);$('switch').textContent=degrees?'Ver notas':'Ver intervalos'}
+draw();$('switch').onclick=()=>{degrees=!degrees;draw()}
+$('scale').textContent=title;$('caption').textContent='Naranja = tónica ('+names[r]+'). '+(scale.includes(6)?'Azul = quinta disminuida. ':'')+'Primera cuerda arriba. Los números inferiores indican trastes.'
+let cards='<div class="chords">'+chords.map(chord).join('')+'</div><p>De izquierda a derecha, cuerdas 6 a 1. × silenciada · ○ al aire. Dedos 1 índice, 2 medio, 3 anular y 4 meñique. Un mismo dedo en dos cuerdas indica cejilla.</p>'
+$('charts').innerHTML=cards
+let progression=w===1?'A7 A7 A7 A7 D7 D7 A7 A7 E7 D7 A7 E7':w===0?'A5 D5 A5 E5':w===2?'Am G F G':ch
+let bars='<div class="bars">'+progression.split(' ').map(k=>'<b>'+k+'</b>').join('')+'</div>'
+let technique=['Ataca solo hacia abajo.','Alterna púa abajo y arriba.','Apoya suavemente el canto de la mano junto al puente para apagar los graves.','Acentúa los tiempos 2 y 4.','Corta el sonido al final de cada pulso.','Deja en silencio el cuarto tiempo.','Graba dos vueltas y revisa el cambio que más se retrasa.'][d]
+return [
+['Coordinación · '+pat.split('').join('–'),6,'Asigna los dedos 1 a 4 a los trastes 5 a 8. Los círculos indican el orden de ataque en cada cuerda. Empieza por la sexta y sigue hasta la primera. Vuelve invirtiendo el patrón. La tablatura muestra el inicio y sus números son trastes.',neck(0,[],4,pat)+tab(pat)],
+['Arpegios · '+chords.join(' / '),8,['Toca las tres cuerdas marcadas de cada quinta en orden grave, media, aguda, media. Silencia la anterior al cruzar.','Alterna el bajo de cada acorde con las cuerdas 3, 2 y 1. El bajo de A7 está en la quinta, el de D7 en la cuarta y el de E7 en la sexta.','Toca las cuerdas 4, 3, 2 y 1 de cada posición. Deja sonar las cuatro y luego repite apagándolas una a una.','Busca '+notes+' en el mástil. Toca esas cuatro notas de grave a agudo y vuelve. Canta la fundamental antes de empezar.'][w]+' '+technique,cards],
+['Rítmica · '+['Quintas de rock','Blues de 12 compases','Rock en menor','Pedal modal'][w],8,'Cada casilla dura cuatro pulsos. '+['Toca ocho corcheas por compás. Alterna una vuelta con palm mute y otra dejando sonar las quintas.','Toca con swing. Divide el pulso en tres y ataca la primera y la tercera subdivisión. Termina en A7 en la última vuelta.','Toca el bajo en 1 y 3 y las tres cuerdas agudas en 2 y 4. Mantén el índice plano en las dos primeras cuerdas de F.','Graba cuatro vueltas de '+ch+'. Alterna el bajo y el resto del acorde para fijar el centro en '+root+'.'][w]+' '+technique,bars+cards],
+[title,10,['Sube desde el traste 5 de la sexta. En la tercera cuerda, estira el traste 7 hasta igualar el sonido del 9. Comprueba primero la nota de destino.','Cruza la cuarta, quinta disminuida y quinta justa en los trastes 5, 6 y 7 de la quinta cuerda. Usa la nota azul de paso.','Compara la pentatónica con esta escala añadiendo Si y Fa. Localízalos en la primera cuerda, traste 7, y la segunda, traste 6.','Sobre '+ch+', sostiene '+color+' dos pulsos. Escucha el color del modo y vuelve a '+root+'.'][w]+' '+['Sube y baja lentamente.','Toca grupos de tres notas avanzando una cada vez.','Liga las notas de una misma cuerda.','Acentúa cada tercera corchea.','Salta una cuerda entre ataques.','Canta antes de tocar.','Graba la escala y escucha si todas las notas duran lo mismo.'][d],neck(r,scale)],
+['Solo · llamada y respuesta',8,'Graba la rítmica anterior y toca encima con '+title+'. '+['Haz una pregunta de tres notas y responde cambiando solo la última.','Repite una frase una octava más arriba.','Desliza un dedo hasta la tónica y añade vibrato lento.','Desplaza el comienzo de la frase medio pulso.','Contesta en las cuerdas graves a una frase aguda.','Deja un compás entero de silencio tras cada respuesta.','Compara tu toma con la del primer día de la semana. Puntúa del 1 al 5 afinación, pulso y limpieza.'][d]+' Apunta en el diario el tempo más alto que pudiste mantener sin tensión.',bars]]
+}
+
+const W=['Quintas de rock','Blues de 12 compases','Rock en menor','Modos en acción'], D=['Punto de partida','Cambio de cuerda','Independencia','Acentos desplazados','Saltos de cuerda','Fraseo y silencios','Toma semanal']
+const modes=['jónico|Cmaj7|x32000|do mi sol si|si|do','dórico|Dm7|xx0211|re fa la do|si|re','frigio|Em7|020000|mi sol si re|fa|mi','lidio|Fmaj7|xx3210|fa la do mi|si|fa','mixolidio|G7|320001|sol si re fa|fa|sol','eólico|Am7|x02010|la do mi sol|fa|la','locrio|Bm7♭5|x2323x|si re fa la|fa|si']
+const tasks=['Graba 30 segundos y anota el tempo cómodo.','Cambia de cuerda sin que suene la anterior.','Mantén los dedos libres cerca del mástil.','Acentúa cada tercera nota sin acelerar.','Practica saltos de cuerda al recorrer la escala.','Alterna dos pulsos de sonido y dos de silencio.','Repite la toma del primer día al mismo tempo. Compara ruidos, pulso y tensión.']
+let data=JSON.parse(localStorage.pulso28||'{}'),day=+(data.day||0)
+function save(){data.day=day;localStorage.pulso28=JSON.stringify(data)}
+W.forEach((v,i)=>$('week').add(new Option('Semana '+(i+1),i)))
+function progress(){
+let n=0;for(let i=0;i<28;i++)if(data[i]?.length===5)n++
+$('count').innerHTML=n+' de 28 días &nbsp; <progress max=28 value='+n+'></progress>'
+$('days').innerHTML=''
+for(let i=day-day%7;i<day-day%7+7;i++){let b=document.createElement('button');b.innerHTML='<span>DÍA</span>'+String(i+1).padStart(2,'0');b.className=(i===day?'active ':'')+(data[i]?.length===5?'done':'');b.onclick=()=>render(i);$('days').append(b)}}
+function render(i){
+day=i;let w=Math.floor(i/7),d=i%7,[mode,ch,shape,notes,color,root]=modes[d].split('|'),done=data[i]??=[];save();progress()
+$('week').value=w;$('sub').textContent=W[w]+' · Semana '+(w+1)+' de 4  ·  Día '+(i+1)+'  ·  40 min'
+$('focusTitle').textContent=w===3?root.toUpperCase()+' '+mode:D[d];$('goal').textContent=tasks[d]
+let pat=['1234','1324','1423','2413','3142','4231','1234'][d]
+let rows=lesson(w,d,pat,ch,mode,root,color,notes)
+$('list').innerHTML=rows.map(([t,m,p,diagram],j)=>'<details '+(!j?'open':'')+'><summary><input type=checkbox aria-label="Completar '+t+'" '+(done.includes(j)?'checked':'')+'><b>'+t+'</b><em>'+m+' min</em></summary><p>'+p+'</p>'+diagram+'</details>').join('')
+document.querySelectorAll('summary input').forEach((el,j)=>el.onchange=()=>{if(el.checked)done.push(j);else done.splice(done.indexOf(j),1);save();progress()})
+$('note').value=data['n'+i]||'';$('next').textContent=i===27?'Volver al inicio':'Día siguiente →'}
+$('note').oninput=e=>{data['n'+day]=e.target.value;save()}
+$('week').onchange=e=>render(7*e.target.value)
+$('next').onclick=()=>{render((day+1)%28);scrollTo(0,0)}
+let ctx,timer
+function tick(){let o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=950;o.connect(g).connect(ctx.destination);g.gain.setValueAtTime(.25,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.05);o.start();o.stop(ctx.currentTime+.06);$('pulse').animate([{opacity:1},{opacity:.2}],160);timer=setTimeout(tick,60000/$('speed').value)}
+$('play').onclick=()=>{if(timer){clearTimeout(timer);timer=null;$('play').textContent='▶ Iniciar'}else{ctx??=new AudioContext();ctx.resume();tick();$('play').textContent='Ⅱ Pausar'}}
+function adjust(n){$('speed').value=+$('speed').value+n;$('tempo').textContent=$('speed').value}
+$('minus').onclick=()=>adjust(-1);$('plus').onclick=()=>adjust(1);$('speed').oninput=()=>adjust(0);render(day)
+</script><script src="escuela.js"></script></html>
