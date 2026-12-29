@@ -43,3 +43,13 @@ footer .social,footer .social a{display:flex;align-items:center;gap:10px}footer 
 .wood svg{display:block;width:100%;max-height:360px}
 .wood text{text-anchor:middle;fill:#fff0d6;font:600 18px system-ui}
 .wood g{cursor:pointer}.wood g:is(:hover,:focus,.playing) circle{fill:#ffb250;stroke:white;stroke-width:3}
+.openLR,.shelf{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.openLR{padding:18px 0;border-bottom:1px solid #49433c;justify-content:space-between}
+.shelf>div{flex:1 1 200px}
+.binding{padding:28px 18px;background:#101112;border-left:5px solid #ab662a;box-shadow:4px 5px 0 #ccc0ae}
+.binding img{width:100%;margin-bottom:20px}
+#school .binding h2{color:#ffb250;font-size:30px}
+#postLR input,#postLR textarea{display:block;width:100%;padding:10px;border:1px solid #655648;background:#121314;color:white;border-radius:6px;margin:6px 0 16px;font:inherit}
+#school #postLR p{font-size:14px}
+#messages{overflow-wrap:anywhere}#messages p{white-space:pre-wrap}
+@media(min-width:901px) and (max-width:1120px){#links{gap:9px;font-size:14px}#links a{font-size:14px}}

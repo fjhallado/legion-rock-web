@@ -3,10 +3,13 @@ on:
   push:
   pull_request:
   workflow_dispatch:
+  issues:
+    types: [labeled, unlabeled, closed, reopened, edited, deleted, transferred]
 permissions:
   contents: read
 jobs:
   validar:
+    if: github.event_name != 'issues' || github.event.label.name == 'muro-publicado' || contains(github.event.issue.labels.*.name, 'muro-publicado')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -14,7 +17,7 @@ jobs:
         with:
           persist-credentials: false
       - run: node --check dist/escuela.js
-      - run: node tests/escuela.cjs
+      - run: node tests/escuela.cjs && node tests/muro.mjs
       - uses: actions/setup-node@v4
         with:
           node-version: 24
@@ -31,6 +34,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+      issues: read
       pages: write
       id-token: write
     concurrency:
@@ -58,7 +62,12 @@ jobs:
           persist-credentials: false
       - name: Preparar solo la web estática
         if: steps.pages.outputs.enabled == 'true'
-        run: bash scripts/pages.sh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash scripts/pages.sh
+          cp downloads/* _site/
+          node scripts/muro.mjs _site/muro.json
       - uses: actions/upload-pages-artifact@v3
         if: steps.pages.outputs.enabled == 'true'
         with:

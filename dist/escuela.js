@@ -40,15 +40,15 @@ const link=(h,t,c='')=>'<a class="'+c+'" href="#'+h+'">'+t+'</a>'
 const row=i=>link('clase-'+(i+1),'<small>'+num(i)+'</small> '+lessons[i][0]+'<b>'+(completed.has(i)?'✓':'→')+'</b>','row')
 const options=(a,v)=>a.map((s,i)=>'<option value="'+i+'" '+(i==v?'selected':'')+'>'+s+'</option>').join('')
 function grid(){return '<div class="grid">'+courses.map((c,i)=>link('curso-'+(i+1),'<img src="'+photos[i]+'.jpg" alt=""><div><small>'+num(i)+' / '+levels[i]+'</small><h2>'+c+'</h2>'+[...completed].filter(j=>group(j)==i).length+' de 5 clases <b>↗</b></div>','card')).join('')+'</div>'}
-function home(){return `<div class="cover"><small>DE AUTODIDACTA A AUTODIDACTA</small><h1>Tu guitarra.<br><i>Tu primer pulso.</i></h1><p>Aprendí a tocar por mi cuenta, sin saber leer música. Aquí comparto los ejercicios que me habría gustado tener al empezar. Coge tu guitarra y toca conmigo.</p><a class="cta" href="#toca">▶ Calentar gratis</a><a class="alt" href="#semana">Mi primera semana</a></div>
-<section><h2>Empieza por aquí</h2><a href="#clase-1">Cómo afinar →</a></section>
+function home(){return `<div class="cover"><small>DE AUTODIDACTA A AUTODIDACTA</small><h1>Tu guitarra.<br><i>Tu primer pulso.</i></h1><p>Aprendí a tocar por mi cuenta, sin saber leer música. Aquí comparto los ejercicios que me habría gustado tener al empezar. Accede gratis a las 60 clases y practica conmigo.</p><a class="cta" href="#toca">▶ Calentar</a><a class="alt" href="#semana">Mi primera semana</a></div>
+<div class="openLR"><a href="#libro">Descarga el libro gratuito ↓</a><a href="#muro">Participa en el muro →</a></div><section><h2>Empieza por aquí</h2><a href="#clase-1">Cómo afinar →</a></section>
 <div class="intro"><div><small>01 / PRÁCTICA GUIADA</small><h2>Cuatro dedos, dos cuerdas</h2><p>Sigue la luz naranja y toca un traste con cada clic. Son tres ejercicios en menos de dos minutos.</p><a href="#toca">Abrir el reproductor →</a></div><a href="#toca" aria-label="Practicar ahora"><img src="muestra.jpg" alt="Ejercicio de tablatura iluminada"></a></div>
 <section><h2>Aprende a tu ritmo</h2><a href="#cursos">Ver el mapa de cursos →</a></section><div class="filters"><a href="#clase-36">Cinco posiciones de pentatónica</a><a href="#clase-49">Del blues al jazz</a><a href="#clase-56">Conoce tu guitarra</a></div><section><h2>Laboratorios</h2><a href="#laboratorios">Ver todos →</a></section>${labGrid()}<section><h2>Explora los cursos</h2><span>${completed.size} / 60 clases</span></section>${grid()}`}
 const week=['Una cuerda','Cambio de cuerda','Recorrido inverso','Independencia','Pulso constante','Toca con batería','Graba tu progreso']
-function kit(){return `<div class="cover"><small>CUADERNO DIGITAL &nbsp; / &nbsp; EN PREPARACIÓN</small><h1>Mi primera<br><i>semana.</i></h1><p>Siete días de práctica para quien acaba de coger la guitarra. Con cinco minutos al día vas a trabajar la coordinación de ambas manos.</p><a class="cta" href="#toca">Probar el calentamiento gratis →</a></div><main><div><h2>Tu recorrido</h2>${week.map((t,j)=>'<div class="row"><small>DÍA 0'+(j+1)+'</small>'+t+'</div>').join('')}</div><aside><article><small>PAQUETE DESCARGABLE</small><h2>Qué incluye</h2><p>Una guía de siete días con registro de práctica, tres versiones del calentamiento a 50, 60 y 75 BPM y una base de batería para tocar sin conexión.</p><p>La venta todavía no está abierta.</p><a href="#toca">Ver la muestra gratuita →</a></article></aside></main>`}
+function kit(){return `<div class="cover"><small>GUÍA GRATUITA · 7 DÍAS</small><h1>Mi primera<br><i>semana.</i></h1><p>Siete días de práctica para quien acaba de coger la guitarra. Con cinco minutos al día vas a trabajar la coordinación de ambas manos.</p><a class="cta" href="#toca">Probar el calentamiento gratis →</a></div><main><div><h2>Tu recorrido</h2>${week.map((t,j)=>'<div class="row"><small>DÍA 0'+(j+1)+'</small>'+t+'</div>').join('')}</div><aside><article><small>PRÁCTICA SIN CONEXIÓN</small><h2>Qué incluye</h2><p>Una guía de siete días con registro de práctica, tres versiones del calentamiento a 50, 60 y 75 BPM y una base de batería para tocar sin conexión.</p><p><a href="${publicBase}primera-semana.zip" download>Descargar los materiales ↓</a></p><a href="#toca">Abrir el reproductor →</a></article></aside></main>`}
 function player(){return `<small>PRÁCTICA GRATUITA / INICIACIÓN</small><h2>Calienta conmigo</h2><main><div><video controls playsinline preload="metadata" poster="muestra.jpg" id="warm" src="calentamiento.mp4"></video><div class="filters"><select aria-label="Velocidad del vídeo" id="pace"><option value="50">50 BPM</option><option value="60" selected>60 BPM</option><option value="75">75 BPM</option></select><label><input id="repeat" type="checkbox"> Repetir ejercicio</label></div><div id="parts">${['Sube · 5 6 7 8','Baja · 8 7 6 5','Alterna · 5 7 6 8'].map((t,j)=>'<button data-part="'+j+'">'+t+'</button>').join('')}</div>
 <article><small>BASE DE PRÁCTICA / 32 S</small><h2>Ahora con batería</h2><p>Marca el pulso con el pie. Toca 5, 6, 7 y 8 en la sexta cuerda. Si los 75 BPM te resultan rápidos, cambia de traste cada dos pulsos. La base se repite hasta que la pauses.</p><audio id="drum" controls loop preload="none" src="bateria.mp3"></audio><a href="bateria.mp3" download="Pulso-bateria.mp3">Descargar la base ↓</a></article></div>
-<aside><article><small>ANTES DE DARLE AL PLAY</small><h2>Cómo leer la luz</h2><p>Empieza en la línea inferior, la cuerda más gruesa. La línea de encima es la quinta cuerda. Cada número te dice qué traste pisar.</p><div class="bars"><b>5</b><b>6</b><b>7</b><b>8</b></div><p>5 índice · 6 medio · 7 anular · 8 meñique.</p><p>Escucha cuatro clics de entrada. Toca una nota con cada clic y cambia de cuerda cuando suba la luz. Relaja la mano y para si te duele.</p><a href="#clase-2">Aprender a leer tablaturas →</a></article><article><h2>¿Qué toca mañana?</h2><p>Practica cinco minutos al día con la guía de siete días.</p><a href="#semana">Ver el paquete →</a></article></aside></main>`}
+<aside><article><small>ANTES DE DARLE AL PLAY</small><h2>Cómo leer la luz</h2><p>Empieza en la línea inferior, la cuerda más gruesa. La línea de encima es la quinta cuerda. Cada número te dice qué traste pisar.</p><div class="bars"><b>5</b><b>6</b><b>7</b><b>8</b></div><p>5 índice · 6 medio · 7 anular · 8 meñique.</p><p>Escucha cuatro clics de entrada. Toca una nota con cada clic y cambia de cuerda cuando suba la luz. Relaja la mano y para si te duele.</p><a href="#clase-2">Aprender a leer tablaturas →</a></article><article><h2>¿Qué toca mañana?</h2><p>Practica cinco minutos al día con la guía de siete días.</p><a href="#semana">Ver la guía →</a></article></aside></main>`}
 function setupPlayer(){
 const v=$('warm'),a=$('drum'),buttons=[...document.querySelectorAll('#parts button')]
 let part=0
@@ -394,13 +394,56 @@ if(typeof document.addEventListener==='function'){
  document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.querySelector('#links details[open] summary')?.focus();close()}})
 }
 
+const publicBase='https://fjhallado.github.io/legion-rock-web/'
+const issuesUrl='https://github.com/fjhallado/legion-rock-web/issues'
+function bookPage(){
+ return `<main><div><small>BIBLIOTECA ABIERTA · PDF</small><h2>Legión Rock en un libro</h2><p>Aprende a tocar rock y blues a tu ritmo. Guarda el curso en el móvil o imprime las páginas que vayas a practicar. Las clases y las descargas son gratuitas.</p>
+ <article class="shelf"><div class="binding"><small>LEGIÓN ROCK</small><h2>Aprende a tocar<br>rock y blues</h2><img src="portada.jpg" alt="Guitarra eléctrica"><b>El libro de práctica</b></div>
+ <div><h3>Edición de práctica</h3><p>153 páginas · 12 cursos · 60 lecciones</p><p>Incluye tablaturas, posiciones y un plan de 28 días. Abre los enlaces de cada clase para escuchar los ejemplos y practicar con los laboratorios.</p><a class="cta" href="${publicBase}Legion-Rock.pdf" download>Descargar PDF ↓</a></div></article></div>
+ <aside><article><small>DONACIONES</small><h2>Apoya Legión Rock</h2><p>Las aportaciones voluntarias están desactivadas por ahora. Puedes disfrutar de todo el curso y descargar el libro libremente.</p></article><article><h3>¿Empiezas hoy?</h3><a href="#semana">Tu primera semana →</a></article></aside></main>`
+}
+function wallPage(){
+ return `<small>COMUNIDAD · LEGIÓN ROCK</small><h2>El muro</h2><main><div><p>Comparte una duda, un avance o un ejercicio que te haya servido.</p><div id="messages" role="status">Cargando publicaciones…</div></div><aside><article><h3>Deja un comentario</h3><form id="postLR"><label>Tema<input required maxlength="90" id="subjectLR" placeholder="Ej. Mi primera cejilla"></label><label>Comentario<textarea id="bodyLR" required maxlength="500" rows="6" placeholder="¿Qué estás practicando?"></textarea></label><p>Al continuar, revisarás y enviarás el texto en GitHub con tu cuenta. Será público allí de inmediato y aparecerá aquí tras la aprobación. Evita datos personales y conserva el prefijo [Muro].</p><button class="cta">Continuar en GitHub ↗</button></form></article></aside></main>`
+}
+async function loadWall(){
+ const box=$('messages')
+ $('postLR').onsubmit=e=>{
+  e.preventDefault()
+  const t=$('subjectLR').value.trim(),b=$('bodyLR').value.trim()
+  if(!t||!b)return
+  const url=new URL(issuesUrl+'/new')
+  url.searchParams.set('title','[Muro] '+t);url.searchParams.set('body',b)
+  window.open(url.href,'_blank','noopener,noreferrer')
+ }
+ try{
+  const res=await fetch(publicBase+'muro.json',{cache:'no-cache',credentials:'omit'})
+  if(!res.ok)throw Error()
+  const rows=await res.json()
+  box.textContent=''
+  if(!rows.length)box.textContent='Todavía no hay mensajes publicados. ¿Qué te gustaría aprender con la guitarra?'
+  for(const row of rows){
+   const el=document.createElement('article')
+   for(const [tag,value] of [['small','@'+row.by+' · '+new Date(row.date).toLocaleDateString('es-ES')],['h3',row.title],['p',row.body]]){
+    const node=document.createElement(tag);node.textContent=value;el.append(node)
+   }
+   const a=document.createElement('a');a.href=issuesUrl+'/'+Number(row.number);a.textContent='Responder en GitHub ↗';el.append(a);box.append(el)
+  }
+ }catch{box.textContent='No se ha podido cargar el muro. Vuelve a intentarlo en unos minutos.'}
+}
+function adminPage(){
+ const go=q=>issuesUrl+'?q='+encodeURIComponent('is:issue "[Muro]" in:title '+q)
+ return `<div class="course"><small>ADMINISTRACIÓN · LEGIÓN ROCK</small><h2>Moderación del muro</h2><p>Accede con la cuenta propietaria de GitHub. GitHub verifica los permisos y gestiona las acciones de moderación.</p><div class="filters"><a class="cta" href="${go('is:open -label:muro-publicado')}">Revisar pendientes ↗</a><a href="${go('is:open label:muro-publicado')}">Gestionar publicados ↗</a></div><article><h3>Cómo moderar</h3><p>Para aprobar una entrada con el prefijo [Muro], añade la etiqueta <b>muro-publicado</b> desde la cuenta propietaria. Para retirarla, quita la etiqueta o cierra la entrada. Cierra las que no quieras publicar.</p><p>Si el autor edita el mensaje, quita la etiqueta y vuelve a aplicarla tras revisar el cambio. La web se actualiza al terminar la publicación de GitHub Pages.</p><a href="#muro">Ver el muro →</a></article></div>`
+}
 function route(){
 stopNotes();
 let [h,n,k]=location.hash.slice(1).split('-'),i=Number(n)-1,out=$('school')
 document.querySelectorAll('audio,video').forEach(el=>el.pause());if(timer)$('play').click()
 $('practice').hidden=h!=='plan';out.hidden=h==='plan'
 document.querySelectorAll('header a').forEach(a=>a.classList.toggle('here',a.hash==='#'+(h||'inicio')))
-if(h==='cursos')out.innerHTML=roadmap()+grid()
+if(h==='libro')out.innerHTML=bookPage()
+else if(h==='muro'){out.innerHTML=wallPage();loadWall()}
+else if(h==='admin')out.innerHTML=adminPage()
+else if(h==='cursos')out.innerHTML=roadmap()+grid()
 else if(h==='laboratorios')out.innerHTML='<small>LEGIÓN ROCK</small><h2>Laboratorios</h2><p>Elige una herramienta para tocar, escuchar y comparar.</p>'+labGrid()+'<section>'+link('mastil','Ver el diccionario de acordes →')+'</section>'
 else if(['acordes','escalas','armonia'].includes(h))lab(h,n,k)
 else if(h==='toca'){out.innerHTML=player();setupPlayer()}else if(h==='semana')out.innerHTML=kit();else if(h==='curso'&&courses[i])out.innerHTML=link('cursos','← Cursos')+'<div class="course"><small>'+levels[i]+'</small><h2>'+courses[i]+'</h2>'+lessons.slice(i*5,i*5+5).map((_,j)=>row(i*5+j)).join('')+'</div>'
