@@ -41,7 +41,7 @@ const row=i=>link('clase-'+(i+1),'<small>'+num(i)+'</small> '+lessons[i][0]+'<b>
 const options=(a,v)=>a.map((s,i)=>'<option value="'+i+'" '+(i==v?'selected':'')+'>'+s+'</option>').join('')
 function grid(){return '<div class="grid">'+courses.map((c,i)=>link('curso-'+(i+1),'<img src="'+photos[i]+'.jpg" alt=""><div><small>'+num(i)+' / '+levels[i]+'</small><h2>'+c+'</h2>'+[...completed].filter(j=>group(j)==i).length+' de 5 clases <b>↗</b></div>','card')).join('')+'</div>'}
 function home(){return `<div class="cover"><small>DE AUTODIDACTA A AUTODIDACTA</small><h1>Tu guitarra.<br><i>Tu primer pulso.</i></h1><p>Aprendí a tocar por mi cuenta, sin saber leer música. Aquí comparto los ejercicios que me habría gustado tener al empezar. Accede gratis a las 60 clases y practica conmigo.</p><a class="cta" href="#toca">▶ Calentar</a><a class="alt" href="#semana">Mi primera semana</a></div>
-<div class="openLR"><a href="#libro">Libro en preparación →</a><a href="#muro">Participa en el muro →</a></div><section><h2>Empieza por aquí</h2><a href="#clase-1">Cómo afinar →</a></section>
+<div class="openLR"><a href="#muro">Participa en el muro →</a></div><section><h2>Empieza por aquí</h2><a href="#clase-1">Cómo afinar →</a></section>
 <div class="intro"><div><small>01 / PRÁCTICA GUIADA</small><h2>Cuatro dedos, dos cuerdas</h2><p>Sigue la luz naranja y toca un traste con cada clic. Son tres ejercicios en menos de dos minutos.</p><a href="#toca">Abrir el reproductor →</a></div><a href="#toca" aria-label="Practicar ahora"><img src="muestra.jpg" alt="Ejercicio de tablatura iluminada"></a></div>
 <section><h2>Aprende a tu ritmo</h2><a href="#cursos">Ver el mapa de cursos →</a></section><div class="filters"><a href="#clase-36">Cinco posiciones de pentatónica</a><a href="#clase-49">Del blues al jazz</a><a href="#clase-56">Conoce tu guitarra</a></div><section><h2>Laboratorios</h2><a href="#laboratorios">Ver todos →</a></section>${labGrid()}<section><h2>Explora los cursos</h2><span>${completed.size} / 60 clases</span></section>${grid()}`}
 const week=['Una cuerda','Cambio de cuerda','Recorrido inverso','Independencia','Pulso constante','Toca con batería','Graba tu progreso']
@@ -396,10 +396,57 @@ if(typeof document.addEventListener==='function'){
 
 const publicBase='https://fjhallado.github.io/legion-rock-web/'
 const issuesUrl='https://github.com/fjhallado/legion-rock-web/issues'
-function bookPage(){
- return `<main><div><small>LIBRO EN REVISIÓN</small><h2>Legión Rock en un libro</h2><p>La descarga del PDF estará disponible cuando se activen las donaciones. Mientras tanto, puedes consultar todas las clases gratis en la web.</p><article class="shelf"><div class="binding"><small>LEGIÓN ROCK</small><h2>Aprende a tocar<br>rock y blues</h2><img src="portada.jpg" alt="Guitarra eléctrica"><b>El libro de práctica</b></div>
- <div><h3>Edición de práctica</h3><p>153 páginas · 12 cursos · 60 lecciones</p><p>Incluye tablaturas, posiciones y un plan de 28 días. </p><a class="cta" href="#cursos">Ver los 12 cursos →</a></div></article></div>
- <aside><article><small>DONACIONES</small><h2>Apoya Legión Rock</h2><p>Las aportaciones voluntarias están desactivadas por ahora.</p></article><article><h3>¿Empiezas hoy?</h3><a href="#semana">Tu primera semana →</a></article></aside></main>`
+const panelHost='pulso-guitarra-28.harmoniouscactus16.chatgpt.site'
+const panelLink='https://'+panelHost+'/#admin'
+let publishedBook=null
+function bookConfig(data){
+ if(data?.activo!==true)return null
+ try{
+  const urls=[data.libro,data.donaciones].map(v=>new URL(v))
+  if(urls.some(u=>u.protocol!=='https:'||u.username||u.password))return null
+  return urls
+ }catch{return null}
+}
+function displayBook(out){
+ out.innerHTML='<div class="course"><small>LEGIÓN ROCK</small><h2>Libro y donaciones</h2><p>El curso permanece abierto a todos. Las aportaciones son voluntarias.</p><div class="filters"><a class="cta" id="bookURL">Acceder al libro ↗</a><a id="giveURL">Apoyar el proyecto ↗</a></div></div>'
+ $('bookURL').href=publishedBook[0].href
+ $('giveURL').href=publishedBook[1].href
+}
+async function checkLibrary(){
+ try{
+  const res=await fetch(publicBase+'biblioteca.json',{cache:'no-store',credentials:'omit'})
+  if(!res.ok)return
+  publishedBook=bookConfig(await res.json())
+  if(!publishedBook)return
+  const a=document.createElement('a')
+  a.href='#libro';a.textContent='Libro y donaciones';$('links').append(a)
+  if(location.hash==='#libro')route()
+ }catch{}
+}
+function loginPanel(out){
+ if(location.hostname!==panelHost){
+  out.innerHTML='<div class="course"><small>LEGIÓN ROCK</small><h2>Administrador</h2><p>Acceso privado para gestionar la web y moderar el muro.</p><a class="cta" target="_top" href="'+panelLink+'">Entrar en el área privada →</a></div>'
+  return
+ }
+ out.innerHTML='<div class="course"><small>LEGIÓN ROCK</small><h2>Administrador</h2><article><form id="postLR" method="post"><label>Usuario<input id="loginLR" required autocomplete="username"></label><label>Contraseña<input id="keyLR" type="password" maxlength="128" required autocomplete="current-password"></label><button class="cta">Entrar</button><p id="noticeLR" role="status"></p></form></article></div>'
+ const form=$('postLR'),notice=$('noticeLR')
+ form.onsubmit=async e=>{
+  e.preventDefault()
+  const body=JSON.stringify({user:$('loginLR').value,password:$('keyLR').value})
+  $('keyLR').value=''
+  notice.textContent='Verificando acceso…'
+  try{
+   const res=await fetch('/api/panel',{method:'POST',headers:{'Content-Type':'application/json','X-Panel':'1'},body})
+   if(!res.ok){notice.textContent=res.status===429?'Demasiados intentos. Espera 15 minutos.':'No se pudo validar el acceso.';return}
+   const data=await res.json()
+   if(!form.isConnected)return
+   out.innerHTML='<div class="course"><section><h2>Administrador</h2><button id="leavePanel">Salir del panel</button></section><article><h3>Libro y donaciones</h3><p id="libState">Comprobando estado…</p><p>En GitHub, completa los campos libro y donaciones con sus direcciones HTTPS definitivas. Cambia activo a true y confirma el cambio en main. Para ocultar la sección, cambia activo a false. La publicación tarda unos minutos.</p><a class="cta" id="editLib" target="_blank" rel="noopener">Configurar en GitHub ↗</a></article></div>'+adminPage()
+   $('editLib').href=data.edit
+   $('leavePanel').onclick=()=>loginPanel(out)
+   const state=$('libState')
+   try{const r=await fetch(publicBase+'biblioteca.json',{cache:'no-store'});if(!r.ok)throw Error();state.textContent=bookConfig(await r.json())?'Publicado':'Desactivado'}catch{state.textContent='Consulta el estado en GitHub.'}
+  }catch{notice.textContent='No se pudo conectar. Inténtalo de nuevo.'}
+ }
 }
 function wallPage(){
  return `<small>COMUNIDAD · LEGIÓN ROCK</small><h2>El muro</h2><main><div><p>Comparte una duda, un avance o un ejercicio que te haya servido.</p><div id="messages" role="status">Cargando publicaciones…</div></div><aside><article><h3>Deja un comentario</h3><form id="postLR"><label>Tema<input required maxlength="90" id="subjectLR" placeholder="Ej. Mi primera cejilla"></label><label>Comentario<textarea id="bodyLR" required maxlength="500" rows="6" placeholder="¿Qué estás practicando?"></textarea></label><p>Al continuar, revisarás y enviarás el texto en GitHub con tu cuenta. Será público allí de inmediato y aparecerá aquí tras la aprobación. Evita datos personales y conserva el prefijo [Muro].</p><button class="cta">Continuar en GitHub ↗</button></form></article></aside></main>`
@@ -439,9 +486,9 @@ let [h,n,k]=location.hash.slice(1).split('-'),i=Number(n)-1,out=$('school')
 document.querySelectorAll('audio,video').forEach(el=>el.pause());if(timer)$('play').click()
 $('practice').hidden=h!=='plan';out.hidden=h==='plan'
 document.querySelectorAll('header a').forEach(a=>a.classList.toggle('here',a.hash==='#'+(h||'inicio')))
-if(h==='libro')out.innerHTML=bookPage()
+if(h==='libro'&&publishedBook)displayBook(out)
 else if(h==='muro'){out.innerHTML=wallPage();loadWall()}
-else if(h==='admin')out.innerHTML=adminPage()
+else if(h==='admin')loginPanel(out)
 else if(h==='cursos')out.innerHTML=roadmap()+grid()
 else if(h==='laboratorios')out.innerHTML='<small>LEGIÓN ROCK</small><h2>Laboratorios</h2><p>Elige una herramienta para tocar, escuchar y comparar.</p>'+labGrid()+'<section>'+link('mastil','Ver el diccionario de acordes →')+'</section>'
 else if(['acordes','escalas','armonia'].includes(h))lab(h,n,k)
@@ -458,6 +505,7 @@ else if(h==='buscar'){out.innerHTML='<h2>Buscar clases</h2><input id=query type=
 else if(h!=='plan')out.innerHTML=home()
 scrollTo(0,0)}
 window.onhashchange=route;route()
+if(typeof window.fetch==='function')checkLibrary()
 
 if(/^https?:$/.test(location.protocol)){
  let busy=false
