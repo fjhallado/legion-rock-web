@@ -57,9 +57,9 @@ footer.lrFoot{border-top:2px solid #bc7733;display:grid;grid-template-columns:1f
 .footBrand,.footLinks{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
 .footBrand .firma{display:block;width:158px}
 .lrFoot a:focus-visible{outline:2px solid #ffb250;outline-offset:4px}
-.footRights,.footNote{grid-column:1/-1;border-top:1px solid #393632;padding-top:18px}
-.footRights strong{color:#fff3dd;font-size:15px}
-.footRights p{color:#c5c4c0;line-height:1.6;margin:8px 0 0;font-size:14px}
-.footNote{color:#b4afa7}
+.lrFoot .footRights{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid #393632;padding-top:14px;color:#c5c4c0;font-size:14px}
+.footRights a{padding:5px 0}
+.footLinks a{color:#dedbd5}
+.footLinks a:hover,.footRights a:hover{color:#ffbd68;text-decoration:underline;text-underline-offset:4px}
 @media(max-width:820px){footer.lrFoot{grid-template-columns:1fr}.footLinks{gap:10px 16px}}
 @media print{footer.lrFoot{display:none}}
