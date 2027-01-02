@@ -88,3 +88,12 @@ footer.lrFoot{border-top:2px solid #bc7733;display:grid;grid-template-columns:1f
 .basePage button:is(.earOn,.sounding){background:#6b3715;color:white;outline:2px solid #ffbb62}
 @media(max-width:850px){.basePage main,.baseIndex{grid-template-columns:minmax(0,1fr)}.basePage aside img{display:none}.basePage article{padding:14px}.basePage .filters{gap:8px}}
 @media(max-width:600px){#school>.cover{background-image:linear-gradient(0deg,#090a0bf5 12%,#090a0b9c 70%,#090a0b22),url(taller0.jpg);padding-top:95px;background-position:65% center}.miniNeck{grid-template-columns:32px repeat(8,minmax(0,1fr))}.miniNeck span,.miniNeck button{font-size:11px}.ladder{grid-template-columns:repeat(4,1fr)}.tuneLR button{padding:10px 2px;font-size:14px}}
+.octaves svg{font:600 20px Arial;text-anchor:middle;fill:#edd8b9}
+.octaves [data-tone]{cursor:pointer}
+.octaves [data-tone]:is(:focus,:hover,.ringing) circle{stroke:white;stroke-width:4}
+.octaves .ringing circle{fill:#fff0af}
+.octaves svg:has(.tracing) [data-path]:not(.tracing){opacity:.36}
+.duos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.duos button{padding:10px 3px;color:#ffbe72}
+.duos span{display:block;color:#ede8df;font-size:14px;margin-top:4px}
+.octaves .earTip{min-height:3.3em;margin-bottom:0}

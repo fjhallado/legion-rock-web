@@ -522,6 +522,61 @@ function ladder(idx,minor){
  const relative=minor?notes[2]:notes[5]
  return '<h3>'+notes[0].name+(minor?' menor natural':' mayor')+'</h3><div class="ladder">'+notes.map(({name,midi,fret},j)=>'<button data-ear="'+midi+'"><sub>'+(j?fret-notes[j-1].fret===1?'½ T':'1 T':'Inicio')+'</sub><b>'+name+'</b><sub>+'+fret+'</sub></button>').join('')+'</div><p>Arriba tienes el salto desde la nota anterior. Abajo, los trastes acumulados desde la tónica. Pulsa cada nota para escucharla.</p><div class="filters"><button data-ear="'+seq.join(' ')+'">▶ Subir</button><button data-ear="'+seq.slice().reverse().join(' ')+'">▶ Bajar</button><button data-ear="'+[seq[0],seq[2],seq[4],seq[7]].join(' ')+'">▶ 1 · 3 · 5 · 8</button></div><p>Su relativa es <b>'+relative.name+(minor?' mayor':' menor natural')+'</b>. Ambas escalas comparten las mismas siete notas.</p>'
 }
+function octaveMap(dest){
+ const shift=dest===3?2:-2
+ const total=dest===3?9:7
+ const w=48+total*62
+ const frets=[3,5,7]
+ let board='<rect x="39" y="39" width="'+(w-42)+'" height="264" rx="6" fill="#36271f"/>'
+ for(let f=1;f<=total;f++){
+  const x=40+(f-1)*62
+  board+='<path d="M'+x+' 39v264" stroke="#ad9883" stroke-width="'+(f===1?6:2)+'"/><text x="'+(x+31)+'" y="26">'+f+'</text>'
+  if([3,5,7,9].includes(f))board+='<circle cx="'+(x+31)+'" cy="170" r="6" fill="#867264"/>'
+ }
+ for(let r=1;r<=6;r++){
+  const y=13+r*45
+  board+='<path d="M40 '+y+'H'+(w-3)+'" stroke="#b2a497" stroke-width="'+(.7+r*.42)+'"/><text x="16" y="'+(y+7)+'">'+r+'ª</text>'
+ }
+ const buttons=[]
+ for(const f of frets){
+  const pitch=openMidi[1]+f,name=pitchLabels[pitch%12],x=71+(f-1)*62,y=238,dx=shift*62,dy=(dest-5)*45
+  const d=Math.hypot(dx,dy),angle=Math.atan2(dy,dx)*180/Math.PI
+  board+='<g data-path="'+pitch+'"><g transform="translate('+x+' '+y+') rotate('+angle+')"><path d="M26 0H'+(d-33)+'" stroke="#131416" stroke-width="9"/><path d="M26 0H'+(d-33)+'" stroke="#ffbf67" stroke-width="4"/><path d="M'+(d-23)+' 0l-17 -9v18Z" fill="#ffbf67"/></g>'
+  for(const k of [0,1]){
+   const label=name+', cuerda '+(k?dest:5)+', traste '+(k?f+shift:f)
+   board+='<g role="button" tabindex="0" aria-label="'+label+'" data-tone="'+(pitch+12*k)+'" transform="translate('+(x+dx*k)+' '+(y+dy*k)+')"><circle r="22" fill="'+(k?'#a1dce7':'#ffb250')+'"/><text y="7" fill="#171513">'+name+'</text></g>'
+  }
+  board+='</g>'
+  buttons.push('<button data-duo="'+pitch+'">▶ '+name+'<span>'+f+' → '+(f+shift)+'</span></button>')
+ }
+ return `<article class="octaves"><small>5ª CUERDA → ${dest}ª CUERDA</small><h3>${shift>0?'Dos trastes hacia el puente':'Dos trastes hacia la cejuela'}</h3>
+ <p>${shift>0?'Sal del Do de la quinta cuerda en el traste 3. Pasa a la tercera y avanza hasta el 5. Repite el salto con Re y Mi.':'Vuelve al mismo Do de partida. Para alcanzar el Do agudo en la segunda cuerda, retrocede hasta el traste 1. Compara esta llegada con la del dibujo anterior.'}</p>
+ <svg viewBox="0 0 ${w} 310" aria-label="Octavas de Do, Re y Mi desde la quinta a la ${dest}ª cuerda">${board}</svg>
+ <div class="duos">${buttons.join('')}</div>
+ <p class="earTip" aria-live="polite">Pulsa un círculo para oír una nota o un botón para escuchar el salto entre trastes.</p></article>`
+}
+function mountOctaves(panel){
+ panel.querySelectorAll('.octaves').forEach(box=>{
+  const play=el=>{
+   const base=Number(el.dataset.duo||el.dataset.tone)
+   const seq=el.dataset.duo?[base,base+12]:[base]
+   const pair=el.dataset.duo?box.querySelector('[data-path="'+base+'"]'):el.closest('[data-path]')
+   const tip=box.querySelector('.earTip')
+   listen(seq,.78,j=>{
+    pair.classList.toggle('tracing',j>=0)
+    pair.querySelectorAll('[data-tone]').forEach(node=>{
+     const on=Number(node.dataset.tone)===seq[j]
+     node.classList.toggle('ringing',on)
+     if(on)tip.textContent=node.getAttribute('aria-label')+' · '+(seq[j]===Number(pair.dataset.path)?'Nota de partida':'Octava aguda')
+    })
+   })
+  }
+  box.querySelectorAll('[data-tone],[data-duo]').forEach(el=>{
+   el.onclick=()=>play(el)
+   if(el.hasAttribute('data-tone'))el.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();play(el)}}
+  })
+ })
+}
 function miniNeck(target){
  let h='<div class="miniNeck"><span>Traste</span>'+Array.from({length:8},(_,n)=>'<span>'+n+'</span>').join('')
  for(let k=5;k>=0;k--){
@@ -554,6 +609,9 @@ function foundationPage(i){
  <article><label>Resaltar <select id="targetLR">${options(pitchLabels,0)}</select></label><div id="gridLR">${miniNeck(0)}</div></article>
  <h3>Mismo nombre, distinta altura</h3><p>El Do del tercer traste de la quinta y el del primer traste de la segunda están a una octava. El Do de la tercera cuerda en el quinto traste coincide en altura con el segundo. Escucha los tres y luego búscalos con los ojos cerrados.</p>
  <button data-ear="48 60 60">▶ Do grave · Do agudo · mismo Do</button>
+ <h3>Sigue las flechas de octava</h3><p>El naranja marca la nota de partida y el azul, la misma nota una octava más aguda. Las cifras de arriba son los trastes y las de la izquierda indican la cuerda.</p>
+ ${octaveMap(3)}${octaveMap(2)}
+ <details><summary>Reto · Encuentra dos Fa agudos desde la quinta</summary><p>Parte del Fa del traste 8 en la quinta. En la tercera llegarás al traste 10 y en la segunda al 6. Toca ambas llegadas seguidas. Deberían coincidir en altura.</p><button data-ear="53 65 65">▶ Comprobar el salto</button></details>
  <h3>Recorre las seis cuerdas en tres minutos</h3><ol><li>En la sexta y la primera, toca los trastes 0, 1, 3, 5 y 7. Di Mi, Fa, Sol, La y Si. Mismos nombres, dos octavas de distancia.</li><li>En quinta y cuarta toca 0, 2, 3, 5 y 7. Canta La, Si, Do, Re, Mi y después Re, Mi, Fa, Sol, La.</li><li>En tercera toca 0, 2, 4, 5 y 7. En segunda toca 0, 1, 3, 5 y 6. Busca los dos Do que acabas de tocar y comprueba que coinciden.</li></ol>
  <details><summary>Reto · Encuentra tres sitios para el Mi de la primera al aire</summary><p>Primera al aire, segunda en el traste cinco y tercera en el nueve. La última queda fuera de esta ventana. Dentro de los siete primeros trastes también tienes un Mi una octava más grave en la cuarta, traste dos.</p></details>`,
  `<h3>Una escalera de siete saltos</h3><p>La tónica es la nota que sientes como punto de reposo. Tócala, canta una subida y vuelve a ella. Para construir una escala mayor desde cualquier tónica, avanza <b>2 · 2 · 1 · 2 · 2 · 2 · 1</b> trastes en una misma cuerda. Los pasos cortos unen los grados 3 y 4, y 7 y 8.</p>
@@ -577,6 +635,7 @@ function mountBase(out,i){
  out.innerHTML=i<0?firstSession():foundationPage(i)
  const panel=out.querySelector?.('.basePage')
  if(!panel)return
+ if(i===2)mountOctaves(panel)
  panel.addEventListener('click',e=>{
  const b=e.target.closest('[data-ear]')
  if(!b)return
