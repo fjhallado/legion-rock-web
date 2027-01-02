@@ -116,3 +116,9 @@ footer.lrFoot{border-top:2px solid #bc7733;display:grid;grid-template-columns:1f
 #majorPractice .filters{gap:10px;display:flex;flex-wrap:wrap}
 #majorPractice select{max-width:100%}
 @media(max-width:680px){#degreesLR{grid-template-columns:repeat(4,1fr)}#answerBank button{font-size:14px}#majorPractice .filters label{display:grid;gap:6px}}
+.parallelLR{display:grid;grid-template-columns:repeat(8,1fr);gap:5px}
+.parallelLR button{display:grid;gap:7px;justify-items:center;min-width:0;padding:10px 0}
+.parallelLR b,.runLR b{color:#9ae1ed}
+.runLR{display:block;width:100%;margin:10px 0}
+.runLR span{display:block;color:#ffbd75;margin-top:8px}
+@media(max-width:680px){.parallelLR{grid-template-columns:repeat(4,1fr)}}

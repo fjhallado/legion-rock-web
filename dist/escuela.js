@@ -517,34 +517,35 @@ function makeLadder(idx,minor){
  return {name:letters[letter]+(delta<0?'♭'.repeat(-delta):'♯'.repeat(delta)),midi:48+root+v,fret:v}
  })
 }
-function majorGraphic(idx){
- const notes=makeLadder(idx,false)
+function scaleGraphic(idx,minor){
+ const notes=makeLadder(idx,minor)
  const string=notes[0].midi>=55?3:notes[0].midi>=50?4:5
  const start=notes[0].midi-openMidi[6-string]
  const parts=[0,4].map(begin=>{
   const group=notes.slice(begin,begin+4)
-  const x=[34,154,274,334]
+  const x=group.map(o=>34+60*(o.fret-group[0].fret))
+  const short=x.findIndex((v,j)=>j>0&&v-x[j-1]===60)
   return `<button class="fourNotes" data-ear="${group.map(o=>o.midi).join(' ')}" aria-label="Escuchar ${group.map(o=>o.name).join(', ')}">
    <svg viewBox="0 0 368 148" aria-hidden="true">
    <rect x="4" y="46" width="360" height="62" rx="6" fill="#38291f"/>
    ${[0,1,2,3,4,5].map(j=>'<path d="M'+(4+j*60)+' 46v62" stroke="#a88a6d" stroke-width="2"/><text x="'+(34+j*60)+'" y="134">'+(start+group[0].fret+j)+'</text>').join('')}
    <path d="M4 77H364" stroke="#d4b992" stroke-width="3"/>
-   ${[0,1,2].map(j=>'<g fill="'+(j===2?'#9ae1ed':'#ffb250')+'"><path d="M'+x[j]+' 38v-6H'+x[j+1]+'v6" stroke="currentColor" fill="none"/><text x="'+((x[j]+x[j+1])/2)+'" y="22">'+(j===2?'½ T':'1 T')+'</text></g>').join('')}
-   ${group.map((o,j)=>'<g data-step="'+o.midi+'" transform="translate('+x[j]+' 77)"><circle r="23" fill="'+(j===3?'#9ae1ed':'#ffb250')+'"/><text fill="#181512" y="6">'+o.name+'</text></g>').join('')}
+   ${[0,1,2].map(j=>'<g fill="'+(j+1===short?'#9ae1ed':'#ffb250')+'"><path d="M'+x[j]+' 38v-6H'+x[j+1]+'v6" stroke="currentColor" fill="none"/><text x="'+((x[j]+x[j+1])/2)+'" y="22">'+(j+1===short?'½ T':'1 T')+'</text></g>').join('')}
+   ${group.map((o,j)=>'<g data-step="'+o.midi+'" transform="translate('+x[j]+' 77)"><circle r="23" fill="'+(j===short?'#9ae1ed':'#ffb250')+'"/><text fill="#181512" y="6">'+o.name+'</text></g>').join('')}
    </svg>▶ Grados ${begin+1} a ${begin+4}</button>`
  }).join('')
- return `<h3>Dos dibujos iguales en la ${string}ª cuerda</h3><p>Empieza en ${start?'el traste '+start:'la cuerda al aire'}. Las cifras bajo la cuerda son los trastes reales. Pulsa cada dibujo y fíjate en el paso corto que termina en azul.</p><div class="blocksLR">${parts}</div>
- <p>Del último sonido del primer grupo (<b>${notes[3].name}</b>) al primero del segundo (<b>${notes[4].name}</b>) hay un tono. Avanza dos trastes y repite el dibujo. Así completas una octava.</p>`
+ return `<h3>${minor?"La menor natural en la":"Dos dibujos iguales en la"} ${string}ª cuerda</h3><p>Empieza en ${start?'el traste '+start:'la cuerda al aire'}. Las cifras bajo la cuerda son los trastes reales. Pulsa cada dibujo y fíjate en el paso corto que termina en azul.</p><div class="blocksLR">${parts}</div>
+ <p>Del último sonido del primer grupo (<b>${notes[3].name}</b>) al primero del segundo (<b>${notes[4].name}</b>) hay un tono. ${minor?'En el primer dibujo, el semitono cae entre los grados 2 y 3. En el segundo, aparece al principio, entre el 5 y el 6.':'Avanza dos trastes y repite el dibujo.'} Así completas una octava.</p>`
 }
-function majorPractice(){
- return `<article id="majorPractice"><small>PRÁCTICA INTERACTIVA</small><h3>Completa la escala</h3>
+function scalePractice(minor=false){
+ return `<article id="majorPractice"><small>PRÁCTICA INTERACTIVA</small><h3>Completa la escala ${minor?'menor natural':'mayor'}</h3>
  <p>Elige una tonalidad y un nivel. Pulsa el hueco que quieras resolver y elige su nota. Si dudas, escucha la escala o pide una pista.</p>
- <div class="filters"><label>Tónica <select id="quizRoot">${options(rootChoices.map(r=>r[0]),0)}</select></label>
+ <div class="filters"><label>Tónica <select id="quizRoot">${options(rootChoices.map(r=>r[0]),minor?3:0)}</select></label>
  <label>Nivel <select id="quizLevel"><option value="0">1 · Dos huecos</option><option value="1">2 · Cuatro huecos</option><option value="2">3 · Escala completa</option></select></label></div>
  <div id="degreesLR"></div><div id="answerBank"></div>
  <p id="feedbackLR" role="status"></p><div class="filters"><button id="quizHint">Pista</button><button id="quizPlay">▶ Escuchar</button><button id="quizNext">Otro ejercicio →</button></div></article>`
 }
-function bindMajorPractice(){
+function bindScalePractice(minor){
  const root=$('quizRoot'),level=$('quizLevel'),msg=$('feedbackLR'),slots=$('degreesLR'),bank=$('answerBank')
  let scale,missing,active,amount,round=0
  function paint(){
@@ -559,8 +560,8 @@ function bindMajorPractice(){
  }
  function reset(){
   stopNotes()
-  scale=makeLadder(+root.value,false)
-  const order=[2,6,1,3,4,5].map(k=>1+(k-1+round)%6)
+  scale=makeLadder(+root.value,minor)
+  const order=(minor?[2,5,6,1,3,4]:[2,6,1,3,4,5]).map(k=>1+(k-1+round)%6)
   amount=[2,4,6][+level.value]
   missing=new Set(order.slice(0,amount).sort((a,b)=>a-b))
   active=Math.min(...missing)
@@ -593,7 +594,7 @@ function bindMajorPractice(){
    promptGap();msg.textContent='¡Bien, '+pick+'! '+msg.textContent
    listen([note.midi])
   }else{
-   paint();msg.textContent='¡Escala de '+scale[0].name+' mayor completa! '+scale.map(o=>o.name).join(' · ')+'. Ahora intenta tocarla sin mirar.'
+   paint();msg.textContent='¡Escala de '+scale[0].name+(minor?' menor natural':' mayor')+' completa! '+scale.map(o=>o.name).join(' · ')+'. Ahora intenta tocarla sin mirar.'
    $('quizPlay').focus();play()
   }
  }
@@ -606,10 +607,21 @@ function bindMajorPractice(){
  root.onchange=level.onchange=reset
  reset()
 }
+
+function compareParallel(idx){
+ const rows=[makeLadder(idx,false),makeLadder(idx,true)]
+ return `<h3>¿Qué notas bajan un traste?</h3>
+ <p>Compara las dos escalas de ${rows[0][0].name} por columnas. El azul marca cada nota que baja un semitono. Pulsa una columna para escuchar primero la nota de la mayor y después la de la menor natural.</p>
+ <div class="parallelLR">${rows[0].map((o,j)=>{
+ const m=rows[1][j]
+ return '<button data-ear="'+o.midi+' '+m.midi+'" aria-label="Grado '+(j+1)+', mayor '+o.name+', menor '+m.name+'"><small>'+(j+1)+'º</small><span>'+o.name+'</span>'+(o.midi===m.midi?'<span>＝</span><span>'+m.name+'</span>':'<b>↓</b><b>'+m.name+'</b>')+'</button>'
+ }).join('')}</div>
+ <p>El símbolo ♭ en <b>♭3, ♭6 y ♭7</b> indica que el grado baja respecto a la escala mayor. El resultado depende del punto de partida. En La, bajar Do♯ produce Do natural. En Do, bajar Mi produce Mi♭.</p>`
+}
 function ladder(idx,minor){
  const notes=makeLadder(idx,minor),seq=notes.map(o=>o.midi)
  const relative=minor?notes[2]:notes[5]
- return '<h3>'+notes[0].name+(minor?' menor natural':' mayor')+'</h3><div class="ladder">'+notes.map(({name,midi,fret},j)=>'<button data-ear="'+midi+'"><sub>'+(j?fret-notes[j-1].fret===1?'½ T':'1 T':'Inicio')+'</sub><b>'+name+'</b><sub>+'+fret+'</sub></button>').join('')+'</div><p>Arriba tienes el salto desde la nota anterior. Abajo, los trastes acumulados desde la tónica. Pulsa cada nota para escucharla.</p><div class="filters"><button data-ear="'+seq.join(' ')+'">▶ Subir</button><button data-ear="'+seq.slice().reverse().join(' ')+'">▶ Bajar</button><button data-ear="'+[seq[0],seq[2],seq[4],seq[7]].join(' ')+'">▶ 1 · 3 · 5 · 8</button></div><p>Su relativa es <b>'+relative.name+(minor?' mayor':' menor natural')+'</b>. Ambas escalas comparten las mismas siete notas.</p>'+(minor?'':majorGraphic(idx))
+ return '<h3>'+notes[0].name+(minor?' menor natural':' mayor')+'</h3><div class="ladder">'+notes.map(({name,midi,fret},j)=>'<button data-ear="'+midi+'"><sub>'+(j?fret-notes[j-1].fret===1?'½ T':'1 T':'Inicio')+'</sub><b>'+name+'</b><sub>+'+fret+'</sub></button>').join('')+'</div><p>Arriba tienes el salto desde la nota anterior. Abajo, los trastes acumulados desde la tónica. Pulsa cada nota para escucharla.</p><div class="filters"><button data-ear="'+seq.join(' ')+'">▶ Subir</button><button data-ear="'+seq.slice().reverse().join(' ')+'">▶ Bajar</button><button data-ear="'+[seq[0],seq[2],seq[4],seq[7]].join(' ')+'">▶ 1 · 3 · 5 · 8</button></div><p>Su relativa es <b>'+relative.name+(minor?' mayor':' menor natural')+'</b>. Ambas escalas comparten las mismas siete notas.</p>'+scaleGraphic(idx,minor)+(minor?compareParallel(idx):'')
 }
 function octaveMap(dest){
  const src=dest===4||dest===1?6:5
@@ -717,15 +729,28 @@ function foundationPage(i){
  <h3>De escala a acorde</h3><p>Extrae los grados 1, 3 y 5. En Re mayor son Re, Fa♯ y La. Toca cada uno y después el acorde de Re abierto. Fíjate en el Fa♯ del segundo traste de la primera cuerda.</p>
  <details><summary>Reto · ¿Por qué Fa mayor lleva Si♭?</summary><p>Fa, Sol y La son los tres primeros grados. Desde La hace falta un semitono para llegar al cuarto. Si natural quedaría un tono por encima. Completa con Do, Re, Mi y Fa.</p></details>
  <h3>Cómo deducir una alteración</h3><p>Escribe Sol, La, Si, Do, Re, Mi, Fa y Sol. Comprueba los dos últimos saltos. De Mi a Fa hay un semitono y de Fa a Sol hay un tono. Necesitas justo lo contrario. Al subir Fa a Fa♯, consigues dos trastes desde Mi y uno hasta Sol.</p>
- ${majorPractice()}`,
+ ${scalePractice()}`,
  `<h3>Un mismo punto de partida, otro recorrido</h3><p>Compara La mayor y La menor natural sin cambiar la tónica. En la menor, los grados 3, 6 y 7 quedan un semitono más bajos. En lugar de Do♯, Fa♯ y Sol♯ oyes Do, Fa y Sol. El recorrido en trastes es <b>2 · 1 · 2 · 2 · 1 · 2 · 2</b>.</p>
  <div class="filters"><button data-ear="57 61 64 69">▶ La mayor</button><button data-ear="57 60 64 69">▶ La menor</button></div>
  <p>Escucha la segunda nota de cada arpegio. Es la tercera del acorde. La raíz y la quinta se mantienen en ambos.</p>
  <article><label>Tónica <select id="rootLR">${options(rootChoices.map(r=>r[0]),3)}</select></label><div id="stepsLR">${ladder(3,true)}</div></article>
  <h3>Menores relativas y paralelas</h3><p>Do mayor y La menor natural son relativas. Comparten notas y cambia el centro de reposo. Busca el sexto grado de una escala mayor para encontrar su relativa menor. En sentido inverso, toma el tercer grado de la menor natural para encontrar la relativa mayor.</p>
  <p>La mayor y La menor son paralelas. Comparten tónica y cambian varias notas. Si al improvisar dudas entre ambas, localiza primero la tercera del acorde que está sonando.</p>
+ <h3>De la pentatónica a la menor natural</h3>
+ <p>Si ya improvisas con la pentatónica menor de La, tienes cinco notas aprendidas. Toca La, Do, Re, Mi y Sol. Para completar la menor natural, añade <b>Si entre La y Do</b> y <b>Fa entre Mi y Sol</b>. Son el segundo y el sexto grado.</p>
+ <article><small>PRUEBA EN LA QUINTA CUERDA</small><h3>Dos recorridos desde La</h3>
+ <p>Pulsa la quinta al aire y sigue los números de traste. En el segundo recorrido, deja que suenen un poco más las dos notas nuevas.</p>
+ <button class="runLR" data-ear="45 48 50 52 55 57">▶ Pentatónica menor<span>0 · 3 · 5 · 7 · 10 · 12</span></button>
+ <button class="runLR" data-ear="45 47 48 50 52 53 55 57">▶ Menor natural<span>0 · <b>2</b> · 3 · 5 · 7 · <b>8</b> · 10 · 12</span></button>
+ <p>Vuelve del traste 8 al 7 y del 3 al 2. Son los dos semitonos de la escala, ahora en sentido descendente. Canta la nota de llegada antes de tocarla.</p></article>
+ <h3>Construye el acorde menor</h3>
+ <p>Busca los grados 1, 3 y 5 en La menor natural. Salen La, Do y Mi. Entre La y Do hay tres semitonos, y entre Do y Mi hay cuatro. Al tocar las tres notas juntas obtienes La menor. Si subes solo el Do a Do♯, las distancias se invierten y el acorde se vuelve mayor.</p>
+ <p>Para comprobarlo, toca las tres primeras cuerdas del acorde de La menor. Levanta el índice de la segunda y pisa esa cuerda en el traste 2 con el meñique. Escucha cómo cambia la tercera sin mover las otras voces.</p>
  <h3>Pruébalo en la sexta</h3><p>Con Mi al aire, avanza por 0, 2, 3, 5, 7, 8, 10 y 12. Detente en Sol y después en Mi. Graba un Mi menor de fondo y escucha cuál de las dos notas te da mayor sensación de cierre. Esta fórmula corresponde a la menor natural. La armónica y la melódica se trabajan en la <a href="#clase-54">clase 54</a>.</p>
- <details><summary>Reto · ¿Qué notas tiene Re menor natural?</summary><p>Re, Mi, Fa, Sol, La, Si♭, Do y Re. El paso desde La hasta Si♭ mide un semitono. Su relativa es Fa mayor.</p></details>`
+ <details><summary>Reto · ¿Qué notas tiene Re menor natural?</summary><p>Re, Mi, Fa, Sol, La, Si♭, Do y Re. El paso desde La hasta Si♭ mide un semitono. Su relativa es Fa mayor.</p></details>
+ <h3>Antes de completar los huecos</h3>
+ <p>Escribe un nombre por grado, empezando en la tónica. Después ajusta las distancias. Por ejemplo, en Mi menor el segundo grado tiene que quedar a dos trastes de Mi. Fa natural queda a uno, así que necesitas Fa♯. El paso siguiente, hasta Sol, ya será de un solo traste.</p>
+ ${scalePractice(true)}`
  ]
  return `<div class="basePage"><a href="#primera">← Tu primera sesión</a><main><div><small>TEORÍA EN LA GUITARRA · ${i+1} / 5</small><h2>${title}</h2><p>${desc}</p>${chapters[i]}<section>${link('clase-'+lessonId,'Taller relacionado →')}${link(i===4?'cursos':'teoria-'+(i+2),i===4?'Ver los cursos':'Siguiente guía →','cta')}</section></div><aside><img src="${photo}.jpg" alt=""><article><small>LAS CINCO GUÍAS</small>${foundationList()}</article></aside></main></div>`
 }
@@ -734,7 +759,7 @@ function mountBase(out,i){
  const panel=out.querySelector?.('.basePage')
  if(!panel)return
  if(i===2)mountOctaves(panel)
- if(i===3)bindMajorPractice()
+ if(i>=3)bindScalePractice(i===4)
  panel.addEventListener('click',e=>{
  const b=e.target.closest('[data-ear]')
  if(!b)return
