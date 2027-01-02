@@ -97,3 +97,22 @@ footer.lrFoot{border-top:2px solid #bc7733;display:grid;grid-template-columns:1f
 .duos button{padding:10px 3px;color:#ffbe72}
 .duos span{display:block;color:#ede8df;font-size:14px;margin-top:4px}
 .octaves .earTip{min-height:3.3em;margin-bottom:0}
+.blocksLR{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,274px),1fr));gap:10px}
+.fourNotes{background:#121314;padding:6px 6px 12px;color:#ffe0aa}
+.fourNotes svg{margin:0 auto;width:100%;fill:#e2d5bf;font:600 17px Arial;text-anchor:middle}
+.fourNotes .glowLR circle{stroke:white;stroke-width:5}
+#degreesLR,#answerBank:not([hidden]){display:grid;gap:5px;margin:18px 0}
+#degreesLR{grid-template-columns:repeat(8,1fr)}
+#answerBank:not([hidden]){grid-template-columns:repeat(7,1fr)}
+#majorPractice button{padding:10px 5px}
+#degreesLR button,#answerBank button{padding:12px 0;min-width:0}
+#degreesLR span{display:block;color:#b8aea2;font-size:12px;margin-bottom:6px}
+#degreesLR button:disabled{opacity:1;cursor:default;color:#a1dce7;background:#1a3033}
+#degreesLR [aria-pressed=true]{background:#ffb250;color:#161616}
+#degreesLR [aria-pressed=true] span{color:#402304}
+#degreesLR .beatLR{outline:2px solid #fff}
+#feedbackLR{padding:12px;border-left:3px solid #ffb250;background:#141517}
+#quizNext{color:#ffb250}
+#majorPractice .filters{gap:10px;display:flex;flex-wrap:wrap}
+#majorPractice select{max-width:100%}
+@media(max-width:680px){#degreesLR{grid-template-columns:repeat(4,1fr)}#answerBank button{font-size:14px}#majorPractice .filters label{display:grid;gap:6px}}

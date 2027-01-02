@@ -517,10 +517,99 @@ function makeLadder(idx,minor){
  return {name:letters[letter]+(delta<0?'♭'.repeat(-delta):'♯'.repeat(delta)),midi:48+root+v,fret:v}
  })
 }
+function majorGraphic(idx){
+ const notes=makeLadder(idx,false)
+ const string=notes[0].midi>=55?3:notes[0].midi>=50?4:5
+ const start=notes[0].midi-openMidi[6-string]
+ const parts=[0,4].map(begin=>{
+  const group=notes.slice(begin,begin+4)
+  const x=[34,154,274,334]
+  return `<button class="fourNotes" data-ear="${group.map(o=>o.midi).join(' ')}" aria-label="Escuchar ${group.map(o=>o.name).join(', ')}">
+   <svg viewBox="0 0 368 148" aria-hidden="true">
+   <rect x="4" y="46" width="360" height="62" rx="6" fill="#38291f"/>
+   ${[0,1,2,3,4,5].map(j=>'<path d="M'+(4+j*60)+' 46v62" stroke="#a88a6d" stroke-width="2"/><text x="'+(34+j*60)+'" y="134">'+(start+group[0].fret+j)+'</text>').join('')}
+   <path d="M4 77H364" stroke="#d4b992" stroke-width="3"/>
+   ${[0,1,2].map(j=>'<g fill="'+(j===2?'#9ae1ed':'#ffb250')+'"><path d="M'+x[j]+' 38v-6H'+x[j+1]+'v6" stroke="currentColor" fill="none"/><text x="'+((x[j]+x[j+1])/2)+'" y="22">'+(j===2?'½ T':'1 T')+'</text></g>').join('')}
+   ${group.map((o,j)=>'<g data-step="'+o.midi+'" transform="translate('+x[j]+' 77)"><circle r="23" fill="'+(j===3?'#9ae1ed':'#ffb250')+'"/><text fill="#181512" y="6">'+o.name+'</text></g>').join('')}
+   </svg>▶ Grados ${begin+1} a ${begin+4}</button>`
+ }).join('')
+ return `<h3>Dos dibujos iguales en la ${string}ª cuerda</h3><p>Empieza en ${start?'el traste '+start:'la cuerda al aire'}. Las cifras bajo la cuerda son los trastes reales. Pulsa cada dibujo y fíjate en el paso corto que termina en azul.</p><div class="blocksLR">${parts}</div>
+ <p>Del último sonido del primer grupo (<b>${notes[3].name}</b>) al primero del segundo (<b>${notes[4].name}</b>) hay un tono. Avanza dos trastes y repite el dibujo. Así completas una octava.</p>`
+}
+function majorPractice(){
+ return `<article id="majorPractice"><small>PRÁCTICA INTERACTIVA</small><h3>Completa la escala</h3>
+ <p>Elige una tonalidad y un nivel. Pulsa el hueco que quieras resolver y elige su nota. Si dudas, escucha la escala o pide una pista.</p>
+ <div class="filters"><label>Tónica <select id="quizRoot">${options(rootChoices.map(r=>r[0]),0)}</select></label>
+ <label>Nivel <select id="quizLevel"><option value="0">1 · Dos huecos</option><option value="1">2 · Cuatro huecos</option><option value="2">3 · Escala completa</option></select></label></div>
+ <div id="degreesLR"></div><div id="answerBank"></div>
+ <p id="feedbackLR" role="status"></p><div class="filters"><button id="quizHint">Pista</button><button id="quizPlay">▶ Escuchar</button><button id="quizNext">Otro ejercicio →</button></div></article>`
+}
+function bindMajorPractice(){
+ const root=$('quizRoot'),level=$('quizLevel'),msg=$('feedbackLR'),slots=$('degreesLR'),bank=$('answerBank')
+ let scale,missing,active,amount,round=0
+ function paint(){
+  slots.innerHTML=scale.map((o,j)=>'<button data-gap="'+j+'" aria-label="Grado '+(j+1)+', '+(missing.has(j)?'pendiente':o.name)+'" aria-pressed="'+(j===active)+'" '+(missing.has(j)?'':'disabled')+'><span>'+(j+1)+'º</span>'+(missing.has(j)?'?':o.name)+'</button>').join('')
+  bank.hidden=!missing.size
+  $('quizHint').disabled=!missing.size
+  $('quizNext').textContent=missing.size?'Otro ejercicio →':'Siguiente escala →'
+ }
+ function promptGap(){
+  paint()
+  msg.textContent='Grado '+(active+1)+' · '+(amount-missing.size)+' de '+amount+' huecos resueltos.'
+ }
+ function reset(){
+  stopNotes()
+  scale=makeLadder(+root.value,false)
+  const order=[2,6,1,3,4,5].map(k=>1+(k-1+round)%6)
+  amount=[2,4,6][+level.value]
+  missing=new Set(order.slice(0,amount).sort((a,b)=>a-b))
+  active=Math.min(...missing)
+  const rows=['Do','Re','Mi','Fa','Sol','La','Si']
+  bank.innerHTML=['','♯','♭'].map(sign=>rows.map(letter=>'<button data-pick="'+letter+sign+'">'+letter+sign+'</button>').join('')).join('')
+  promptGap()
+ }
+ function hint(){
+  const prev=scale[active-1],step=scale[active].midi-prev.midi
+  return 'Desde '+prev.name+' sube '+(step===1?'un semitono (1 traste)':'un tono (2 trastes)')+'. El nombre debe empezar por '+scale[active].name.replace(/[♯♭]/g,'')+'.'
+ }
+ slots.onclick=e=>{
+  const btn=e.target.closest('[data-gap]')
+  if(btn&&missing.has(+btn.dataset.gap)){active=+btn.dataset.gap;promptGap();slots.children[active].focus()}
+ }
+ bank.onclick=e=>{
+  const pick=e.target.dataset.pick
+  if(!pick||!missing.size)return
+  const note=scale[active]
+  if(pick!==note.name){
+   const natural=['Do','Re','Mi','Fa','Sol','La','Si'].indexOf(pick.replace(/[♯♭]/g,''))
+   const pc=([0,2,4,5,7,9,11][natural]+(pick.includes('♯')?1:pick.includes('♭')?-1:0)+12)%12
+   msg.textContent=(pc===note.midi%12?'Suena igual, pero en la escala cada nombre se usa una sola vez antes de la octava. ':pick+' no encaja en el grado '+(active+1)+'. ')+hint()
+   return
+  }
+  stopNotes()
+  missing.delete(active)
+  active=missing.size?Math.min(...missing):-1
+  if(missing.size){
+   promptGap();msg.textContent='¡Bien, '+pick+'! '+msg.textContent
+   listen([note.midi])
+  }else{
+   paint();msg.textContent='¡Escala de '+scale[0].name+' mayor completa! '+scale.map(o=>o.name).join(' · ')+'. Ahora intenta tocarla sin mirar.'
+   $('quizPlay').focus();play()
+  }
+ }
+ function play(){
+  listen(scale.map(o=>o.midi),.55,k=>Array.from(slots.children).forEach((el,j)=>el.classList.toggle('beatLR',j===k)))
+ }
+ $('quizPlay').onclick=play
+ $('quizHint').onclick=()=>msg.textContent=hint()
+ $('quizNext').onclick=()=>{round++;root.value=(+root.value+1)%rootChoices.length;reset()}
+ root.onchange=level.onchange=reset
+ reset()
+}
 function ladder(idx,minor){
  const notes=makeLadder(idx,minor),seq=notes.map(o=>o.midi)
  const relative=minor?notes[2]:notes[5]
- return '<h3>'+notes[0].name+(minor?' menor natural':' mayor')+'</h3><div class="ladder">'+notes.map(({name,midi,fret},j)=>'<button data-ear="'+midi+'"><sub>'+(j?fret-notes[j-1].fret===1?'½ T':'1 T':'Inicio')+'</sub><b>'+name+'</b><sub>+'+fret+'</sub></button>').join('')+'</div><p>Arriba tienes el salto desde la nota anterior. Abajo, los trastes acumulados desde la tónica. Pulsa cada nota para escucharla.</p><div class="filters"><button data-ear="'+seq.join(' ')+'">▶ Subir</button><button data-ear="'+seq.slice().reverse().join(' ')+'">▶ Bajar</button><button data-ear="'+[seq[0],seq[2],seq[4],seq[7]].join(' ')+'">▶ 1 · 3 · 5 · 8</button></div><p>Su relativa es <b>'+relative.name+(minor?' mayor':' menor natural')+'</b>. Ambas escalas comparten las mismas siete notas.</p>'
+ return '<h3>'+notes[0].name+(minor?' menor natural':' mayor')+'</h3><div class="ladder">'+notes.map(({name,midi,fret},j)=>'<button data-ear="'+midi+'"><sub>'+(j?fret-notes[j-1].fret===1?'½ T':'1 T':'Inicio')+'</sub><b>'+name+'</b><sub>+'+fret+'</sub></button>').join('')+'</div><p>Arriba tienes el salto desde la nota anterior. Abajo, los trastes acumulados desde la tónica. Pulsa cada nota para escucharla.</p><div class="filters"><button data-ear="'+seq.join(' ')+'">▶ Subir</button><button data-ear="'+seq.slice().reverse().join(' ')+'">▶ Bajar</button><button data-ear="'+[seq[0],seq[2],seq[4],seq[7]].join(' ')+'">▶ 1 · 3 · 5 · 8</button></div><p>Su relativa es <b>'+relative.name+(minor?' mayor':' menor natural')+'</b>. Ambas escalas comparten las mismas siete notas.</p>'+(minor?'':majorGraphic(idx))
 }
 function octaveMap(dest){
  const src=dest===4||dest===1?6:5
@@ -620,10 +709,15 @@ function foundationPage(i){
  <details><summary>Reto · Encuentra tres sitios para el Mi de la primera al aire</summary><p>Primera al aire, segunda en el traste cinco y tercera en el nueve. La última queda fuera de esta ventana. Dentro de los siete primeros trastes también tienes un Mi una octava más grave en la cuarta, traste dos.</p></details>`,
  `<h3>Una escalera de siete saltos</h3><p>La tónica es la nota que sientes como punto de reposo. Tócala, canta una subida y vuelve a ella. Para construir una escala mayor desde cualquier tónica, avanza <b>2 · 2 · 1 · 2 · 2 · 2 · 1</b> trastes en una misma cuerda. Los pasos cortos unen los grados 3 y 4, y 7 y 8.</p>
  <article><label>Tónica <select id="rootLR">${options(rootChoices.map(r=>r[0]),0)}</select></label><div id="stepsLR">${ladder(0,false)}</div></article>
+ <h3>¿Qué hace cada grado?</h3><p>Un grado es el lugar que ocupa una nota en la escala. En Do mayor, Mi ocupa el tercer lugar. Si empiezas en Sol, la tercera es Si. La distancia desde la tónica sigue siendo de cuatro semitonos. Prueba a cambiar la tónica arriba y a cantar primero los grados 1, 3 y 5.</p>
+ <p>El séptimo grado se llama <b>sensible</b>. Toca la segunda cuerda al aire y espera un momento antes de pisar el primer traste. En Do mayor, ese paso de Si a Do da sensación de llegada. Haz la misma prueba en Sol mayor tocando Fa♯ y Sol en los trastes 2 y 3 de la primera cuerda.</p>
+ <div class="filters"><button data-ear="55 59 60">▶ Sol · Si · Do</button><button data-ear="62 66 67">▶ Re · Fa♯ · Sol</button></div>
  <h3>Del dibujo al instrumento</h3><p>Empieza en la cuarta cuerda al aire, Re. Los trastes 0, 2, 4, 5, 7, 9, 11 y 12 producen Re, Mi, Fa♯, Sol, La, Si, Do♯ y Re. Selecciona Re en el ejemplo y comprueba cada salto. Si te cuesta llegar al doce, practica primero hasta Sol.</p>
  <p>Ahora toca Fa natural en el traste tres en lugar de Fa♯. Escucha cómo se altera el color de la tercera. Al escribir la escala empleamos cada nombre una vez antes de repetir Re. Por eso usamos Fa♯ en vez de Sol♭, que dejaría dos Sol y ningún Fa.</p>
  <h3>De escala a acorde</h3><p>Extrae los grados 1, 3 y 5. En Re mayor son Re, Fa♯ y La. Toca cada uno y después el acorde de Re abierto. Fíjate en el Fa♯ del segundo traste de la primera cuerda.</p>
- <details><summary>Reto · ¿Por qué Fa mayor lleva Si♭?</summary><p>Fa, Sol y La son los tres primeros grados. Desde La hace falta un semitono para llegar al cuarto. Si natural quedaría un tono por encima. Completa con Do, Re, Mi y Fa.</p></details>`,
+ <details><summary>Reto · ¿Por qué Fa mayor lleva Si♭?</summary><p>Fa, Sol y La son los tres primeros grados. Desde La hace falta un semitono para llegar al cuarto. Si natural quedaría un tono por encima. Completa con Do, Re, Mi y Fa.</p></details>
+ <h3>Cómo deducir una alteración</h3><p>Escribe Sol, La, Si, Do, Re, Mi, Fa y Sol. Comprueba los dos últimos saltos. De Mi a Fa hay un semitono y de Fa a Sol hay un tono. Necesitas justo lo contrario. Al subir Fa a Fa♯, consigues dos trastes desde Mi y uno hasta Sol.</p>
+ ${majorPractice()}`,
  `<h3>Un mismo punto de partida, otro recorrido</h3><p>Compara La mayor y La menor natural sin cambiar la tónica. En la menor, los grados 3, 6 y 7 quedan un semitono más bajos. En lugar de Do♯, Fa♯ y Sol♯ oyes Do, Fa y Sol. El recorrido en trastes es <b>2 · 1 · 2 · 2 · 1 · 2 · 2</b>.</p>
  <div class="filters"><button data-ear="57 61 64 69">▶ La mayor</button><button data-ear="57 60 64 69">▶ La menor</button></div>
  <p>Escucha la segunda nota de cada arpegio. Es la tercera del acorde. La raíz y la quinta se mantienen en ambos.</p>
@@ -640,12 +734,14 @@ function mountBase(out,i){
  const panel=out.querySelector?.('.basePage')
  if(!panel)return
  if(i===2)mountOctaves(panel)
+ if(i===3)bindMajorPractice()
  panel.addEventListener('click',e=>{
  const b=e.target.closest('[data-ear]')
  if(!b)return
  const seq=b.dataset.ear.split(' ').map(Number)
  listen(seq,.55,k=>{
  b.classList.toggle('earOn',k>=0)
+ panel.querySelectorAll('[data-step]').forEach(el=>el.classList.toggle('glowLR',k>=0&&+el.dataset.step===seq[k]))
  panel.querySelectorAll('.ladder button').forEach(el=>el.classList.toggle('sounding',k>=0&&+el.dataset.ear===seq[k]))
  })
  })
