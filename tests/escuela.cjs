@@ -2,6 +2,15 @@ process.chdir("dist")
 const fs=require('fs'),window={},location={hash:'',href:'https://test/'},scrollTo=()=>{}
 let els={},localStorage={},document={getElementById:id=>els[id]??={add(){},append(){},querySelectorAll:()=>[]},createElement:()=>({}),querySelectorAll:()=>[]},Option=function(){}
 eval(fs.readFileSync('index.html','utf8').split('<script>')[1].split('</script>')[0]+';'+fs.readFileSync('escuela.js','utf8')+`
+for(let n=0;n<rootChoices.length;n++)for(const minor of [true,false]){
+ const list=makeLadder(n,minor)
+ if(list[0].name!==list[7].name||list[7].midi-list[0].midi!==12)throw Error('Octava')
+ for(const {midi,name} of list){
+ const pc={Do:0,Re:2,Mi:4,Fa:5,Sol:7,La:9,Si:11}[name.replace(/[♯♭]/g,'')]+(name.includes('♯')?1:name.includes('♭')?-1:0)
+ if(midi%12!==(pc+12)%12)throw Error(name)
+ }
+}
+for(let n=0;n<5;n++)if(/NaN|undefined/.test(foundationPage(n)))throw Error(n)
 for(let j=0;j<60;j++){location.hash='#clase-'+(j+1);route();if(/undefined|NaN/.test($('school').innerHTML))throw Error(j);if(/youtube/i.test($('school').innerHTML))throw Error(j)}
 workshops.forEach((w,i)=>{
  if(w.length!==9||showLesson(i).split('data-demo=').length!==3)throw Error('Taller '+i)
